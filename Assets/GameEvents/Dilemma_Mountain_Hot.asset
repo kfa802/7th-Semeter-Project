@@ -28,8 +28,8 @@ MonoBehaviour:
   choiceADA: Flyt
   choiceBDA: Bliv
   choiceCDA: 
-  narrationClip: {fileID: 8300000, guid: c31eb3eda86df42cca9d711d7d63e0ce, type: 3}
-  narrationClipDA: {fileID: 8300000, guid: fdfd9bf17c6824d738f1ed18b740fda0, type: 3}
+  narrationClip: {fileID: 8300000, guid: 9c6f34cdaa80143449491fed5a9a30b7, type: 3}
+  narrationClipDA: {fileID: 8300000, guid: 9d9c5a9a767544b729d5939aca6937f0, type: 3}
   choiceAAppearAt: 13
   choiceBAppearAt: 14.5
   choiceCAppearAt: 0
@@ -38,11 +38,11 @@ MonoBehaviour:
   choiceCAppearAtDA: 0
   triggerType: 8
   requiredZoneName: Mountain
-  delaySeconds: 30
+  delaySeconds: 20
   threshold: 30.9
   temperatureThreshold: 25
   temperatureHighThreshold: 0
-  temperatureDurationSeconds: 45
+  temperatureDurationSeconds: 30
   prerequisiteDilemmas: []
   blockedByDilemmas:
   - dilemma: {fileID: 11400000, guid: da9a61393e47f754aa9ebd8f10a92e4c, type: 2}
