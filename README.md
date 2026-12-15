@@ -4,7 +4,7 @@ An interactive, dilemma-based Unity game about the giant panda, developed as a 7
 
 ## Links
 
-- **AV-production:** _link coming soon_
+- **AV-production:** https://www.youtube.com/watch?v=Fczcoq2fPcY
 - **Itch.io game:** https://shorturl.at/LbSWQ 
 - **GitHub Pages (portfolio):** https://shorturl.at/Q7xGV
 
