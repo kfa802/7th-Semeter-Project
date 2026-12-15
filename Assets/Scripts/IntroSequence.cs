@@ -5,32 +5,14 @@ using UnityEngine.Audio;
 using UnityEngine.Events;
 using TMPro;
 
-/// <summary>
-/// Game intro + tutorial, before the game starts:
-/// 1. INTRO: the MAIN camera starts far away and glides slowly in to its
-///    normal (panda) view while a narrator speaks.
-/// 2. TUTORIAL: step by step, each function is introduced (its UI appears,
-///    lights up, the narrator explains it) and the player tries it
-///    (e.g. feed the panda, change the temperature).
-/// 3. The game starts. Until then nothing hurts the panda and no dilemmas
-///    or hints appear.
-///
-/// Setup:
-/// 1. Put this on an empty GameObject ("Intro").
-/// 2. Create one or more empty GameObjects where the camera should START
-///    (and pass through), rotated the way the camera should look.
-///    Add them to 'Camera Path' in order. The camera always ENDS at the main
-///    camera's normal position, so don't add that.
-/// 3. Add the narration clip (and optional subtitles).
-/// </summary>
 public class IntroSequence : MonoBehaviour
 {
     public enum WaitFor
     {
-        NarrationOnly,       // Continue when the narration has finished.
-        Tap,                 // Continue when the player taps the screen.
-        FeedPanda,           // Continue when the player has fed the panda.
-        ChangeTemperature    // Continue when the player has changed the temperature.
+        NarrationOnly,       
+        Tap,                 
+        FeedPanda,           
+        ChangeTemperature    
     }
 
     [System.Serializable]
@@ -80,10 +62,9 @@ public class IntroSequence : MonoBehaviour
         public List<SubtitleLine> subtitlesDA = new List<SubtitleLine>();
     }
 
-    /// <summary>True while the intro or tutorial plays (other scripts pause gameplay).</summary>
     public static bool IsPlaying { get; private set; }
 
-    /// <summary>True while the intro narration is speaking (for ducking ambience).</summary>
+
     public static bool IsNarrating { get; private set; }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -142,7 +123,7 @@ public class IntroSequence : MonoBehaviour
     [Tooltip("Danish intro subtitles, timed to the DANISH clip. Empty = English.")]
     [SerializeField] private List<SubtitleLine> subtitlesDA = new List<SubtitleLine>();
 
-    // The intro clip in the chosen language.
+    
     private AudioClip IntroClip => Language.Pick(narrationClip, narrationClipDA);
 
     [Header("Tutorial")]
@@ -180,7 +161,7 @@ public class IntroSequence : MonoBehaviour
     [Tooltip("How much it overshoots before settling. 0 = no bounce.")]
     [SerializeField, Range(0f, 4f)] private float popUpBounce = 1.7f;
 
-    // The normal size of every UI the intro hides, pops or pulses.
+
     private readonly Dictionary<Transform, Vector3> normalScales = new Dictionary<Transform, Vector3>();
 
     private Vector3 NormalScale(Transform t)
@@ -309,7 +290,7 @@ public class IntroSequence : MonoBehaviour
             else if (playIntro)
                 Debug.LogWarning("IntroSequence: 'Camera Path' is empty. Skipping the camera intro.", this);
 
-            // No camera intro, but the tutorial can still run.
+       
             if (playIntro && playTutorial && tutorialSteps.Count > 0)
                 StartCoroutine(TutorialOnly());
             else
@@ -422,7 +403,7 @@ public class IntroSequence : MonoBehaviour
 
             elapsed += Time.unscaledDeltaTime;
 
-            // Narration.
+            // Narration
             if (!narrationStarted && IntroClip != null && elapsed >= narrationDelay)
             {
                 narrationStarted = true;
@@ -431,7 +412,7 @@ public class IntroSequence : MonoBehaviour
 
             IsNarrating = narrationSource != null && narrationSource.isPlaying;
 
-            // Camera.
+            // Camera
             float t = Mathf.Clamp01((elapsed - holdAtStart) / duration);
             float eased = ease != null && ease.length >= 2 ? ease.Evaluate(t) : t * t * (3f - 2f * t);
 
@@ -441,12 +422,12 @@ public class IntroSequence : MonoBehaviour
             yield return null;
         }
 
-        // Make sure it ends exactly at the normal view.
+        // Make sure it ends exactly at the normal view
         cam.SetPositionAndRotation(endPosition, endRotation);
         mainCamera.fieldOfView = endFov;
         cameraMoving = false;
 
-        // Let the narration finish if it's still going (unless skipped).
+        // Let the narration finish if it's still going (unless skipped)
         while (!skipRequested && narrationSource != null && narrationSource.isPlaying)
         {
             yield return null;
@@ -479,7 +460,7 @@ public class IntroSequence : MonoBehaviour
 
             Debug.Log("IntroSequence: Tutorial step '" + step.label + "'.");
 
-            // Show this step's UI (it stays from now on) and light it up.
+           
             GameObject[] show = Combine(step.showUI, step.showUINames);
             GameObject[] highlights = Combine(step.highlight, step.highlightNames);
 
@@ -506,7 +487,7 @@ public class IntroSequence : MonoBehaviour
                 showInstruction = true;
             }
 
-            // Narration.
+            // Narration
             AudioClip stepClip = Language.Pick(step.narration, step.narrationDA);
 
             if (stepClip != null)
@@ -598,7 +579,7 @@ public class IntroSequence : MonoBehaviour
         public bool added;
         public bool oldOverride;
         public int oldOrder;
-        public bool keepUntilEnd;   // instruction + subtitle panels stay on top the whole tutorial
+        public bool keepUntilEnd;   
     }
 
     private readonly List<Lifted> lifted = new List<Lifted>();
@@ -650,7 +631,7 @@ public class IntroSequence : MonoBehaviour
 
         dimImage.transform.SetAsLastSibling();
 
-        // Lift the highlighted UI (and the instruction) above the darkening.
+       
         int order = root.sortingOrder + 1;
 
         foreach (GameObject t in targets)
@@ -675,7 +656,7 @@ public class IntroSequence : MonoBehaviour
 
         Canvas canvas = obj.GetComponent<Canvas>();
 
-        // Already lifted? Just update the order.
+        
         foreach (Lifted existing in lifted)
         {
             if (existing.canvas == canvas && canvas != null)
@@ -710,7 +691,7 @@ public class IntroSequence : MonoBehaviour
         lifted.Add(l);
     }
 
-    /// <summary>Puts lifted UI back. The instruction/subtitle panels stay on top until the intro ends.</summary>
+   
     private void SpotlightOff(bool everything = false)
     {
         dimWanted = false;
@@ -745,8 +726,7 @@ public class IntroSequence : MonoBehaviour
         if (dimImage == null)
             return;
 
-        // Unity can drop 'Override Sorting' when a panel is switched on/off,
-        // so keep the lifted UI (instruction, subtitles, highlighted UI) on top.
+       
         foreach (Lifted l in lifted)
         {
             if (l.canvas != null && l.canvas.isActiveAndEnabled && !l.canvas.overrideSorting)
@@ -800,7 +780,7 @@ public class IntroSequence : MonoBehaviour
         }
     }
 
-    // True if 't' is one of the objects, or a parent of one of them.
+   
     private static bool IsOrContains(Transform t, GameObject[] objects)
     {
         foreach (GameObject o in objects)
@@ -824,7 +804,7 @@ public class IntroSequence : MonoBehaviour
 
     private IEnumerator Pulse(GameObject[] objects)
     {
-        // Wait until the UI has finished popping in.
+       
         float wait = 0f;
         while (tutorialAppear == AppearStyle.PopUp && wait < popUpTime)
         {
@@ -878,7 +858,7 @@ public class IntroSequence : MonoBehaviour
             instructionPanel.SetActive(false);
     }
 
-    // Fades in UI objects that were hidden by 'Hide During Intro'.
+    
     private IEnumerator FadeInObjects(GameObject[] objects)
     {
         if (tutorialAppear == AppearStyle.PopUp)
@@ -925,7 +905,7 @@ public class IntroSequence : MonoBehaviour
         }
     }
 
-    // Grows the UI in from nothing with a small bounce.
+   
     private IEnumerator PopInObjects(GameObject[] objects)
     {
         List<CanvasGroup> groups = new List<CanvasGroup>();
@@ -940,7 +920,7 @@ public class IntroSequence : MonoBehaviour
             if (g == null)
                 g = obj.AddComponent<CanvasGroup>();
 
-            // Already visible: leave it alone.
+           
             if (g.alpha >= 1f)
                 continue;
 
@@ -960,7 +940,7 @@ public class IntroSequence : MonoBehaviour
         {
             t = Mathf.MoveTowards(t, 1f, Time.unscaledDeltaTime / popUpTime);
 
-            // Ease out back: goes a bit past full size, then settles.
+           
             float u = t - 1f;
             float size = 1f + (popUpBounce + 1f) * u * u * u + popUpBounce * u * u;
 
@@ -982,7 +962,7 @@ public class IntroSequence : MonoBehaviour
         }
     }
 
-    // Puts the camera at 'eased' (0-1) along the curved path.
+
     private static void Place(Transform cam, List<Vector3> points, List<Quaternion> rotations,
                               float[] distanceAt, float totalDistance, float eased)
     {
@@ -1093,8 +1073,7 @@ public class IntroSequence : MonoBehaviour
         subtitleGroup.alpha = Mathf.MoveTowards(
             subtitleGroup.alpha, current != null ? 1f : 0f, Time.unscaledDeltaTime / 0.15f);
 
-        // Keep the panel switched ON while the intro runs (only fade it), so it
-        // doesn't flicker on/off between lines and keeps its place above the dark layer.
+        
         if (!IsPlaying && current == null && subtitleGroup.alpha <= 0f && subtitlePanel.activeSelf)
             subtitlePanel.SetActive(false);
     }
@@ -1103,7 +1082,7 @@ public class IntroSequence : MonoBehaviour
     // UI + FINISH
     // =========================================================
 
-    // ---------- Finding scene objects by name (for a prefab Intro) ----------
+
 
     private static GameObject FindInScene(string objectName)
     {
@@ -1165,10 +1144,7 @@ public class IntroSequence : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Skips the rest of the intro and tutorial and starts the game right away.
-    /// Hook a button's On Click to this (or drag the button into 'Skip Tutorial Button').
-    /// </summary>
+
     public void SkipTutorial()
     {
         if (!IsPlaying)
@@ -1185,7 +1161,7 @@ public class IntroSequence : MonoBehaviour
         activeSubtitles = null;
         inTutorial = false;
 
-        // Camera straight to the normal view.
+    
         if (cameraMoving && mainCamera != null)
         {
             mainCamera.transform.SetPositionAndRotation(cameraEndPosition, cameraEndRotation);
@@ -1193,7 +1169,7 @@ public class IntroSequence : MonoBehaviour
             cameraMoving = false;
         }
 
-        // UI that was halfway through popping up gets its normal size back.
+      
         foreach (KeyValuePair<Transform, Vector3> pair in normalScales)
             if (pair.Key != null)
                 pair.Key.localScale = pair.Value;
@@ -1243,7 +1219,7 @@ public class IntroSequence : MonoBehaviour
             if (g == null)
                 continue;
 
-            // UI already shown by a tutorial step stays visible.
+          
             g.alpha = Mathf.Max(g.alpha, alpha);
             g.interactable = g.alpha >= 1f;
             g.blocksRaycasts = g.alpha >= 1f;

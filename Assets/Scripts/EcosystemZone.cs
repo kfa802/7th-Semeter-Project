@@ -2,12 +2,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
 
-/// <summary>
-/// One ecosystem (Mountain, Midway, Valley...). Every environment setting
-/// lives here, so each zone can be tuned on its own. When the panda enters,
-/// EnvironmentSystem copies these values; when it leaves, the zone's
-/// current water, pollution and temperature are saved back here.
-/// </summary>
 [RequireComponent(typeof(Collider))]
 public class EcosystemZone : MonoBehaviour
 {
@@ -17,10 +11,6 @@ public class EcosystemZone : MonoBehaviour
     [Header("Panda Detection")]
     [SerializeField] private string pandaTag = "Panda";
 
-    // Every panda collider (body parts, held bamboo, etc.)
-    // currently inside this zone. The zone is only entered when
-    // the first one arrives and only left when the last one leaves,
-    // so extra colliders on the panda can't re-trigger the zone.
     private readonly HashSet<Collider> pandaCollidersInside =
         new HashSet<Collider>();
 
@@ -191,16 +181,14 @@ public class EcosystemZone : MonoBehaviour
     [Range(0f, 1f)]
     public float pollution = 0f;
 
-    /// <summary>Target pollution (0-1) for a given temperature, incl. event extra.</summary>
+   
     public float GetTargetPollution(float temperature)
     {
         float baseline;
 
         if (smoothDisturbance)
         {
-            // Changes a little with every degree, so the player SEES the slider
-            // affect the meter: cold at the zone's lowest temperature, mild at
-            // 'Mild From', hot at 'Hot From' (and above).
+          
             if (temperature >= disturbanceHotFrom)
                 baseline = disturbanceHot;
             else if (temperature >= disturbanceMildFrom)
@@ -224,25 +212,20 @@ public class EcosystemZone : MonoBehaviour
     // =========================================================
     // LIVE VALUES OF THIS ZONE
     // =========================================================
-    // Use these (e.g. for the lake/water visuals) instead of
-    // EnvironmentSystem.Instance.Temperature/Water. EnvironmentSystem only
-    // holds the zone the panda is in, so other zones would react to the
-    // wrong temperature.
-
-    /// <summary>True while the panda is in this zone.</summary>
+  
     public bool IsActiveZone =>
         EnvironmentSystem.Instance != null &&
         EnvironmentSystem.Instance.ActiveZone == this;
 
-    /// <summary>This zone's temperature right now (live if the panda is here, otherwise the saved one).</summary>
+    
     public float CurrentTemperature =>
         IsActiveZone ? EnvironmentSystem.Instance.Temperature : temperature;
 
-    /// <summary>This zone's water (0-100) right now.</summary>
+  
     public float CurrentWater =>
         IsActiveZone ? EnvironmentSystem.Instance.Water : water;
 
-    /// <summary>This zone's human disturbance (0-1) right now.</summary>
+   
     public float CurrentPollution =>
         IsActiveZone ? EnvironmentSystem.Instance.Pollution : pollution;
 
@@ -322,9 +305,6 @@ public class EcosystemZone : MonoBehaviour
         Debug.Log("Zone " + zoneName + ": enter sound '" + clip.name + "'.", this);
     }
 
-    // =========================================================
-    // UNITY
-    // =========================================================
 
     private void Awake()
     {
@@ -341,8 +321,7 @@ public class EcosystemZone : MonoBehaviour
 
     private void Start()
     {
-        // Capture the starting amount after the other
-        // objects have had an opportunity to register.
+    
         if (BambooManager.Instance != null)
         {
             BambooManager.Instance.RefreshZoneStatistics();
@@ -354,14 +333,13 @@ public class EcosystemZone : MonoBehaviour
         if (!BelongsToPanda(other))
             return;
 
-        // Forget colliders that were destroyed or disabled while
-        // inside (Unity does not send OnTriggerExit for those).
+        // Forget colliders that were destroyed or disabled while inside
         RemoveStaleColliders();
 
         bool wasEmpty = pandaCollidersInside.Count == 0;
         pandaCollidersInside.Add(other);
 
-        // Only the first panda collider actually enters the zone.
+        // Only the first panda collider enters the zone.
         if (!wasEmpty)
             return;
 

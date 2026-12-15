@@ -415,7 +415,6 @@ public class BambooManager : MonoBehaviour
 
     /// <summary>
     /// Fired whenever the bamboo count changes (fed, broken, grown, rotted).
-    /// UI scripts can subscribe to this to update instantly.
     /// </summary>
     public event System.Action BambooCountChanged;
 
@@ -472,7 +471,7 @@ public class BambooManager : MonoBehaviour
 
     private void Start()
     {
-        // Wait one frame so BambooGrowthSpot.Start can run first.
+       
         StartCoroutine(InitializeBamboo());
     }
 
@@ -617,7 +616,7 @@ public class BambooManager : MonoBehaviour
 
     private void ScanForBamboo()
     {
-        // Register bamboo explicitly assigned in the Inspector.
+        
         foreach (ZoneBambooSettings settings in zoneSettings)
         {
             if (settings == null)
@@ -672,7 +671,6 @@ public class BambooManager : MonoBehaviour
             }
         }
 
-        // Optional tag-based discovery.
         if (!string.IsNullOrEmpty(bambooTag))
         {
             try
@@ -876,7 +874,7 @@ public class BambooManager : MonoBehaviour
             return;
         }
 
-        // Optional old water requirement.
+       
         if (waterAffectsGrowth && environment.Water < naturalGrowthWaterThreshold)
         {
             naturalGrowthTimer = 0f;
@@ -941,7 +939,7 @@ public class BambooManager : MonoBehaviour
         EcosystemZone activeZone =
             EnvironmentSystem.Instance.ActiveZone;
 
-        // Make a copy because bamboo will be removed after its animation.
+       
         List<GameObject> bambooList =
             new List<GameObject>(activeBamboo);
 
@@ -1208,7 +1206,7 @@ public class BambooManager : MonoBehaviour
             settings.UpdateStatistics(current);
         }
 
-        // Tell any listening UI to update now.
+        
         BambooCountChanged?.Invoke();
     }
 
@@ -1620,7 +1618,7 @@ public class BambooManager : MonoBehaviour
             return;
         }
 
-        // Find the registered bamboo (the holder) this animation belongs to.
+        
         Transform current = from;
         BambooGrowthSpot spot = null;
 
@@ -1707,7 +1705,7 @@ public class BambooManager : MonoBehaviour
     public bool StopWhenGrowthSlows => stopWhenGrowthSlows;
     public float StopFadeDuration => stopFadeDuration;
 
-    /// <summary>Returns the playing AudioSource (or null), so it can be faded out.</summary>
+    
     public AudioSource PlayBambooGrowingSound(Vector3 position, EcosystemZone zone)
     {
         if (Time.time - lastBreakSoundTime < noGrowSoundAfterBreak)
@@ -1747,7 +1745,7 @@ public class BambooManager : MonoBehaviour
         PlayBambooSound(fullyGrownSounds, position, zone);
     }
 
-    // Right-click the BambooManager component (in Play mode) to test.
+    
     [ContextMenu("Test Growing Sound (at camera)")]
     private void TestGrowingSound()
     {
@@ -1819,7 +1817,7 @@ public class BambooManager : MonoBehaviour
                 this);
         }
 
-        // A short-lived object at the bamboo, so 3D sound comes from the right place.
+       
         GameObject soundObject = new GameObject("BambooSound");
         soundObject.transform.position = position;
 
@@ -1851,7 +1849,7 @@ public class BambooManager : MonoBehaviour
         if (bamboo == null)
             yield break;
 
-        // Break sound (a random one of the clips).
+        
         spotOf.TryGetValue(bamboo, out BambooGrowthSpot breakSpot);
 
         AudioSource breakSource = PlayBambooSound(
@@ -1899,7 +1897,7 @@ public class BambooManager : MonoBehaviour
                 yield return null;
             }
 
-            // Wait until the Break animation has finished.
+           
             if (breakStarted && bamboo != null)
             {
                 elapsed = 0f;
@@ -1981,12 +1979,12 @@ public class BambooManager : MonoBehaviour
                 if (property == "")
                     continue;
 
-                // Make a unique material instance for this bamboo.
+               
                 materials.Add(material);
                 originalColors.Add(material.GetColor(property));
                 colorProperties.Add(property);
 
-                // Enable transparency for common Unity shaders.
+            
                 if (material.HasProperty("_Surface"))
                     material.SetFloat("_Surface", 1f);
 

@@ -8,7 +8,7 @@ public class PandaController : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Space))   // replace with your own condition
+        if (Input.GetKeyDown(KeyCode.Space))  
             anim.SetTrigger("StandUp");
     }
 }

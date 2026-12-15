@@ -121,8 +121,7 @@ public class DilemmaUI : MonoBehaviour
             pausedByDilemma = true;
         }
 
-        // Block interaction with other UI: put the blocker on top of ALL
-        // the other UI (the dilemma panel goes on top of it below).
+        // Block interaction with other UI
         if (inputBlocker != null)
         {
             inputBlocker.SetActive(true);
@@ -138,17 +137,12 @@ public class DilemmaUI : MonoBehaviour
         if (panel != null)
             panel.SetActive(true);
 
-        // Ensure the dilemma panel is the top UI element
-        // within its own Canvas.
+      
         if (panel != null)
             panel.transform.SetAsLastSibling();
     }
 
-    /// <summary>
-    /// Closes the dilemma and resumes the game. holdBackground = true keeps the
-    /// background UI hidden until ReleaseHold() is called (used when the choice's
-    /// narration is important).
-    /// </summary>
+  
     public void HideDilemma(bool holdBackground = false)
     {
         IsDilemmaOpen = false;
@@ -170,7 +164,7 @@ public class DilemmaUI : MonoBehaviour
 
         holding = holdBackground;
 
-        // Important narration: keep most UI hidden, but show e.g. the pollution meter.
+        // Important narration: keep most UI hidden, but show the pollution meter.
         if (holdBackground)
             ShowDuringNarration();
 
@@ -180,7 +174,7 @@ public class DilemmaUI : MonoBehaviour
 
     private bool holding;
 
-    /// <summary>Shows the background UI again.</summary>
+
     public void ReleaseHold()
     {
         if (!holding)
@@ -221,8 +215,7 @@ public class DilemmaUI : MonoBehaviour
         }
     }
 
-    // Hides the background UI with a CanvasGroup (alpha 0, no clicks) instead
-    // of turning it off, so the scripts on it keep working.
+   
     private void SetBackgroundHidden(bool hide)
     {
         if (hideWhileOpen == null)
@@ -280,7 +273,7 @@ public class DilemmaUI : MonoBehaviour
             Button b = ChoiceButton(i);
             Vector3 scale = b != null ? b.transform.localScale : Vector3.one;
 
-            // Never remember a squashed/hidden size as the 'normal' one.
+            // Never remember a squashed/hidden size as the normal one.
             if (scale.x < 0.05f || scale.y < 0.05f)
                 scale = Vector3.one;
 
@@ -291,7 +284,7 @@ public class DilemmaUI : MonoBehaviour
     private Button ChoiceButton(int i) =>
         i == 0 ? choiceAButton : i == 1 ? choiceBButton : choiceCButton;
 
-    /// <summary>Hides the choice buttons that should pop up later.</summary>
+    ///Hides the choice buttons that should pop up later
     public void HideChoicesUntilTheirTime(bool[] hide)
     {
         if (choiceBaseScales == null)
@@ -308,7 +301,7 @@ public class DilemmaUI : MonoBehaviour
         }
     }
 
-    /// <summary>Pops choice 0/1/2 up (if it isn't already shown).</summary>
+   
     public void RevealChoice(int i)
     {
         Button b = ChoiceButton(i);

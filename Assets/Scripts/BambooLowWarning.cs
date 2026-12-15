@@ -1,11 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>
-/// Pulses a red outline around a resource bar (bamboo, water or health) when it is low.
-/// Put one on each bar's root object and pick the resource to watch.
-/// Bamboo and water also count as low (0%) while the panda travels between zones.
-/// </summary>
 public class BambooLowWarning : MonoBehaviour
 {
     public enum WatchedResource
@@ -119,7 +114,6 @@ public class BambooLowWarning : MonoBehaviour
             isLow = false;
 
         // Unscaled time so the warning still pulses if the game is paused
-        // (e.g. while a dilemma is open).
         float dt = Time.unscaledDeltaTime;
 
         intensity = Mathf.MoveTowards(

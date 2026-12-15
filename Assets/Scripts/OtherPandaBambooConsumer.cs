@@ -214,7 +214,7 @@ public class OtherPandaBambooConsumer : MonoBehaviour
             {
                 successfulMeals = 0;
 
-                // Only sometimes, depending on the chance setting.
+                
                 if (Random.value < poopSoundChance)
                 {
                     PlaySound(
@@ -272,7 +272,7 @@ public class OtherPandaBambooConsumer : MonoBehaviour
                 groundRotation
             );
 
-            // Preserve the prefab's original world scale.
+            
             spawnedBamboo.transform.localScale =
                 eatingBambooPrefab.transform.lossyScale;
 
@@ -294,7 +294,7 @@ public class OtherPandaBambooConsumer : MonoBehaviour
 
                     float t = Mathf.Clamp01(elapsed / duration);
 
-                    // Smooth start and stop.
+                  
                     float smoothT = t * t * (3f - 2f * t);
 
                     spawnedBamboo.transform.position = Vector3.Lerp(
@@ -329,7 +329,7 @@ public class OtherPandaBambooConsumer : MonoBehaviour
                 );
             }
 
-            // The bamboo is at the paw: start the chewing sound.
+            
             PlaySound(
                 ref eatingAudio,
                 "OtherPandaEatingSound",
@@ -379,7 +379,7 @@ public class OtherPandaBambooConsumer : MonoBehaviour
 
         if (source == null)
         {
-            // A sound object on the other panda, so the sound comes from it.
+           
             Transform pandaTransform = pandaAnimator != null
                 ? pandaAnimator.transform
                 : transform;

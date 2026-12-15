@@ -1,12 +1,5 @@
 using UnityEngine;
 
-/// <summary>
-/// Lets an Animation Event on the bamboo's Grow animation start the
-/// growing sound on an exact frame.
-///
-/// Put this on the bamboo prefab, on the SAME object as its Animator.
-/// Then add an Animation Event to the Grow clip that calls PlayGrowSound.
-/// </summary>
 public class BambooGrowSoundEvent : MonoBehaviour
 {
     [Tooltip("Write to the Console what happens (turn off when it works).")]

@@ -45,10 +45,10 @@ public class Ending : ScriptableObject
         AudioClip b = english ? narrationEN2 : narrationDA2;
         if (a != null) clips.Add(a);
         if (b != null) clips.Add(b);
-        return clips;   // no fallback to the other language on purpose
+        return clips;   
     }
 
-    // Old single-language field, kept so existing assets still work.
+    
     [HideInInspector] public string endingDescription;
 
     public string GetTitle(bool english)

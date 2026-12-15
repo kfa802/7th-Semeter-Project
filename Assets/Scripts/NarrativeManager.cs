@@ -3,19 +3,6 @@ using UnityEngine;
 using UnityEngine.Audio;
 using TMPro;
 
-/// <summary>
-/// Dynamic narrative: short lines that appear (and optionally are spoken)
-/// when they are relevant, e.g. "The panda does not thrive in these high
-/// temperatures" when it is hot and health is low.
-///
-/// Every line has its own conditions (temperature, health, bamboo, human
-/// disturbance and whether it is rising or falling). Only one line shows at
-/// a time, never during dilemmas or travel, and each line has a cooldown so
-/// the player isn't flooded.
-///
-/// Put this on an empty GameObject (e.g. "Narrative"). When you add it, the
-/// lines from the draft are filled in automatically.
-/// </summary>
 public class NarrativeManager : MonoBehaviour
 {
     public enum Trend { Any, Rising, Falling }
@@ -87,7 +74,7 @@ public class NarrativeManager : MonoBehaviour
         [Tooltip("When several lines are ready, the highest priority plays first.")]
         public int priority;
 
-        // Runtime
+       
         [System.NonSerialized] public float trueSince = -1f;
         [System.NonSerialized] public float lastPlayed = -9999f;
         [System.NonSerialized] public bool played;
@@ -130,13 +117,12 @@ public class NarrativeManager : MonoBehaviour
     [SerializeField] private string currentLine;
     [SerializeField] private Trend disturbanceTrendNow;
 
-    /// <summary>True while a narrative line with voice is playing (used to duck ambience).</summary>
+
     public static bool IsSpeaking { get; private set; }
 
     private CanvasGroup group;
 
-    // True from showing a line until it has faded out. Only then does this
-    // script touch the panel, so other scripts can share it.
+    
     private bool usingPanel;
     private bool currentPointsToTemperature;
     private AudioSource voiceSource;
@@ -232,7 +218,7 @@ public class NarrativeManager : MonoBehaviour
 
     private void Update()
     {
-        // 'Quiet At Start' counts from when the tutorial ends.
+       
         if (IntroSequence.IsPlaying)
             introEndedAt = Time.time;
 
@@ -243,7 +229,7 @@ public class NarrativeManager : MonoBehaviour
         IsSpeaking = voiceSource != null && voiceSource.isPlaying;
     }
 
-    // Is human disturbance going up, down, or staying the same?
+   
     private void UpdateDisturbanceTrend()
     {
         EnvironmentSystem env = EnvironmentSystem.Instance;
@@ -355,7 +341,7 @@ public class NarrativeManager : MonoBehaviour
 
     private bool IsBusy()
     {
-        // No feedback lines while the intro/tutorial plays.
+  
         if (IntroSequence.IsPlaying)
             return true;
 
@@ -386,7 +372,7 @@ public class NarrativeManager : MonoBehaviour
 
         float duration = minShowTime;
 
-        // The text and voice in the chosen language.
+        
         string text = Language.Pick(line.text, line.textDA);
         AudioClip voice = Language.Pick(line.voice, line.voiceDA);
 
@@ -419,8 +405,7 @@ public class NarrativeManager : MonoBehaviour
 
         SliderHintArrow.SetTemperaturePrompt(this, showing && currentPointsToTemperature);
 
-        // The intro/tutorial may use the same panel for its subtitles:
-        // don't touch it until the game has started.
+ 
         if (IntroSequence.IsPlaying)
             return;
 

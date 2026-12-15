@@ -37,7 +37,7 @@ public class EnvironmentUI : MonoBehaviour
     private int currentBambooCount;
     private int totalBambooCount;
 
-    // Always the active zone only (used for BambooPercent).
+   
     private int zoneBambooCount;
     private int zoneBambooCapacity;
 
@@ -75,8 +75,7 @@ public class EnvironmentUI : MonoBehaviour
                 environment.Temperature
             );
 
-            // Prevent manual temperature changes during travel
-            // or while a dilemma is open.
+         
             bool travelling =
                 pandaPathMover != null &&
                 pandaPathMover.IsTravelling;
@@ -117,7 +116,7 @@ public class EnvironmentUI : MonoBehaviour
         if (environment == null || panda == null)
             return;
 
-        // BAMBOO (count only, for the bamboo text and other scripts)
+  
         UpdateBambooCount();
 
         // TEMPERATURE
@@ -147,18 +146,14 @@ public class EnvironmentUI : MonoBehaviour
         if (!Mathf.Approximately(temperatureSlider.minValue, environment.MinTemperature) ||
             !Mathf.Approximately(temperatureSlider.maxValue, environment.MaxTemperature))
         {
-            // Changing the range can clamp the value and fire the
-            // slider's callback; ignore that so it isn't logged
-            // as a player change.
+           
             ignoreSliderCallback = true;
             temperatureSlider.minValue = environment.MinTemperature;
             temperatureSlider.maxValue = environment.MaxTemperature;
             ignoreSliderCallback = false;
         }
 
-        // Keep the slider synchronized with the actual environment.
-        // SetValueWithoutNotify prevents the slider from changing
-        // the environment again through its own callback.
+      
         temperatureSlider.SetValueWithoutNotify(
             Mathf.Clamp(
                 environment.Temperature,
@@ -212,8 +207,7 @@ public class EnvironmentUI : MonoBehaviour
         zoneBambooCount = manager.GetCurrentCountForZone(activeZone);
         zoneBambooCapacity = manager.GetCapacityForZone(activeZone);
 
-        // Fully grown bamboo / growth spots (this zone or all zones).
-        // Growth is still limited per zone by BambooManager.
+       
         currentBambooCount = countAcrossAllZones
             ? manager.ActiveCount
             : manager.GetCurrentCountForZone(activeZone);
@@ -301,7 +295,7 @@ public class EnvironmentUI : MonoBehaviour
     }
 
     // =====================================================
-    // PUBLIC VALUES (used by BambooLowWarning)
+    // PUBLIC VALUES
     // =====================================================
 
     // True while the panda is between zones.

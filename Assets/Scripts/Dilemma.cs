@@ -12,8 +12,7 @@ public enum DilemmaTriggerType
     TemperatureTooHigh,
     TemperatureModerate,
 
-    // Checked ONCE, 'Delay Seconds' after entering the zone: which temperature
-    // did the player keep it at the LONGEST? Only one of these three appears per zone.
+
     MostTimeHot,     // Mostly hot: the panda gets stressed by the heat.
     MostTimeMild,    // Mostly mild: forgot to feed / too little bamboo on the mountain.
     MostTimeCold     // Mostly cold: the bamboo can't grow.
@@ -90,7 +89,7 @@ public class Dilemma : ScriptableObject
     [Min(0f)] public float choiceBAppearAtDA;
     [Min(0f)] public float choiceCAppearAtDA;
 
-    /// <summary>Seconds into the narration when choice 0/1/2 appears (chosen language).</summary>
+    
     public float ChoiceAppearAt(int choice)
     {
         float en = choice == 0 ? choiceAAppearAt : choice == 1 ? choiceBAppearAt : choiceCAppearAt;
@@ -98,7 +97,7 @@ public class Dilemma : ScriptableObject
         return Language.IsDanish && da > 0f ? da : en;
     }
 
-    // The text/clip in the chosen language.
+    
     public string Title => Language.Pick(title, titleDA);
     public string Description => Language.Pick(description, descriptionDA);
     public string ChoiceA => Language.Pick(choiceA, choiceADA);
@@ -139,7 +138,7 @@ public class Dilemma : ScriptableObject
     public List<DilemmaBlockRule> blockedByDilemmas =
         new List<DilemmaBlockRule>();
 
-    // Legacy fields retained for existing assets.
+  
     [HideInInspector]
     public Dilemma prerequisiteDilemma;
 

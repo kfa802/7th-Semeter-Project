@@ -164,7 +164,7 @@ public class PandaPathMover : MonoBehaviour
     [SerializeField] private AnimationCurve cameraReturnEase =
         AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
 
-    // Shot sequence state.
+   
     private List<CameraShot> activeShots;
     private int currentShot;
     private float shotTimer;
@@ -254,15 +254,14 @@ public class PandaPathMover : MonoBehaviour
             // This script handles the rotation itself.
             agent.updateRotation = false;
 
-            // Remember the normal height so we can return to it when not walking.
+          
             originalBaseOffset = agent.baseOffset;
 
-            // Remember the normal speed; it is lowered while the panda turns.
+           
             baseAgentSpeed = agent.speed;
         }
 
-        // Root motion makes the animation move the panda on its own,
-        // which fights the NavMeshAgent and causes sideways drifting.
+
         if (animator != null && animator.applyRootMotion)
         {
             animator.applyRootMotion = false;
@@ -270,7 +269,6 @@ public class PandaPathMover : MonoBehaviour
         }
 
         // Keep animating even when a camera shot isn't looking at the panda.
-        // Otherwise Unity freezes the pose and the panda slides.
         if (animator != null)
             animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
 
@@ -393,7 +391,7 @@ public class PandaPathMover : MonoBehaviour
                 }
                 else
                 {
-                    // Eating or standing up: hold the panda still.
+                    
                     HoldAgent();
                 }
             }
@@ -513,8 +511,7 @@ public class PandaPathMover : MonoBehaviour
             walkingAudio.Stop();
     }
 
-    // The camera runs in LateUpdate, after the NavMeshAgent has moved
-    // the panda this frame, so it never aims at last frame's position.
+  
     private void LateUpdate()
     {
         if (isMoving && cinematicStarted)
@@ -524,8 +521,7 @@ public class PandaPathMover : MonoBehaviour
             ReturnCameraToMain();
     }
 
-    // Lowers (or raises) the panda while walking so its feet touch the
-    // ground, and blends back to the normal height when it stops.
+
     private void UpdateBaseOffset()
     {
         if (agent == null)
@@ -680,8 +676,7 @@ public class PandaPathMover : MonoBehaviour
 
         Transform main = mainCamera.transform;
 
-        // Start the cinematic camera exactly where the main camera is,
-        // so the switch itself is invisible.
+      
         cinematicCamera.transform.position = main.position;
         cinematicCamera.transform.rotation = main.rotation;
         cinematicCamera.fieldOfView = mainCamera.fieldOfView;
@@ -716,7 +711,7 @@ public class PandaPathMover : MonoBehaviour
 
         Transform cam = cinematicCamera.transform;
 
-        // All shots done: stay on the last one until the panda arrives.
+        
         if (shotSequenceDone)
         {
             CameraShot last = activeShots[activeShots.Count - 1];
@@ -729,7 +724,7 @@ public class PandaPathMover : MonoBehaviour
 
         CameraShot shot = activeShots[currentShot];
 
-        // Holding at a point.
+      
         if (holdingShot)
         {
             holdTimer += Time.deltaTime;
@@ -747,14 +742,13 @@ public class PandaPathMover : MonoBehaviour
             return;
         }
 
-        // Moving toward this shot.
+       
         shotTimer += Time.deltaTime;
 
         float t = Mathf.Clamp01(shotTimer / GetShotDuration(shot));
         float eased = Ease(shot.ease, t);
 
-        // Path index 0 is where the camera started,
-        // path index i is shot i-1.
+       
         Vector3 p1 = GetPathPoint(currentShot);
         Vector3 p2 = GetPathPoint(currentShot + 1);
 
@@ -847,8 +841,7 @@ public class PandaPathMover : MonoBehaviour
         return Mathf.Max(duration, 0.01f);
     }
 
-    // Follows the panda's look point with a little lag, so tiny
-    // movements of the panda don't shake the camera.
+   
     private void UpdateLookTarget()
     {
         smoothedLookTarget = Vector3.SmoothDamp(
@@ -868,7 +861,7 @@ public class PandaPathMover : MonoBehaviour
         return curve.Evaluate(t);
     }
 
-    // Smooth curve through p1 -> p2, shaped by the points before and after.
+    
     private static Vector3 CatmullRom(
         Vector3 p0, Vector3 p1, Vector3 p2, Vector3 p3, float t)
     {
@@ -883,8 +876,7 @@ public class PandaPathMover : MonoBehaviour
         );
     }
 
-    // Builds the shot list for a zone. Uses Camera Shots if set,
-    // otherwise converts the old Camera Points list.
+    
     private List<CameraShot> BuildShots(ZoneDestination zone)
     {
         List<CameraShot> shots = new List<CameraShot>();
@@ -916,7 +908,7 @@ public class PandaPathMover : MonoBehaviour
             bool first = i == 0;
             bool last = i == points.Count - 1;
 
-            // Ease in at the start, ease out at the end,
+           
             // constant speed in between so the camera flows.
             AnimationCurve curve;
 
@@ -962,9 +954,7 @@ public class PandaPathMover : MonoBehaviour
                state.IsName("Stand_Up");
     }
 
-    // Sets IsWalking to true once the stand-up animation has finished.
-    // If the StandUp trigger had no effect (the Animator was in a state
-    // with no StandUp transition), the stand-up is played directly.
+ 
     private void UpdateWalkingState()
     {
         if (animator == null || animator.GetBool(walkingParameter))
@@ -1046,9 +1036,7 @@ public class PandaPathMover : MonoBehaviour
         animator.SetBool(walkingParameter, true);
         standUpStarted = true;
 
-        // Normally StandUp -> Walk happens through IsWalking. If the
-        // Animator is anywhere else, go straight to the walk state so
-        // the panda never slides in a sitting pose.
+        
         AnimatorStateInfo current = animator.GetCurrentAnimatorStateInfo(0);
 
         bool goingToWalk =
@@ -1081,7 +1069,7 @@ public class PandaPathMover : MonoBehaviour
         );
     }
 
-    // Blends directly into the first state name that exists in the Animator.
+    
     private bool CrossFadeToState(params string[] stateNames)
     {
         if (animator == null)
@@ -1104,10 +1092,7 @@ public class PandaPathMover : MonoBehaviour
         return false;
     }
 
-    // Turns the panda toward where it should face and sets the walking
-    // speed: slow (or zero) while facing away from the path, full speed
-    // once lined up. This makes the panda curve onto the path instead of
-    // spinning in place and then lurching forward.
+  
     private void WalkAlongPath()
     {
         if (agent == null)
@@ -1133,9 +1118,7 @@ public class PandaPathMover : MonoBehaviour
             agent.isStopped = false;
     }
 
-    // Normally faces along the path. In the last stretch it blends toward
-    // the sitting direction, so the panda arrives already facing the camera
-    // instead of spinning around after it sits down.
+ 
     private Quaternion GetWalkFacingRotation()
     {
         float remaining = agent.remainingDistance;
@@ -1220,7 +1203,7 @@ public class PandaPathMover : MonoBehaviour
             HoldAgent();
             StartSitDownAnimation();
 
-            // Finish whatever little turning is left while sitting.
+           
             turningToSit = true;
         }
     }
@@ -1247,7 +1230,7 @@ public class PandaPathMover : MonoBehaviour
             agent.speed = baseAgentSpeed;
         }
 
-        // The sit-down was already started on arrival.
+      
         if (animator != null)
             animator.SetBool(walkingParameter, false);
 
@@ -1350,8 +1333,7 @@ public class PandaPathMover : MonoBehaviour
             return;
         }
 
-        // If the panda is eating, wait. Update() starts the journey
-        // (walking and camera) as soon as the eating animation ends.
+       
         if (feedingZone != null && feedingZone.IsEatingAnimationPlaying)
         {
             pendingZoneName = zoneName;
@@ -1413,15 +1395,12 @@ public class PandaPathMover : MonoBehaviour
 
         StartMovement();
 
-        // The environment always uses the REAL zone name, never the route name.
+       
         if (isMoving && EnvironmentSystem.Instance != null)
             EnvironmentSystem.Instance.BeginTravelToZone(zone.zoneName);
     }
 
-    // 1. An entry whose Route Name matches exactly (e.g. 'Midway2').
-    // 2. Otherwise the entry whose Zone Name matches and has NO Route Name
-    //    (the normal route). Entries with a Route Name are only used when
-    //    asked for by that name.
+
     private ZoneDestination FindRoute(string requestedName)
     {
         if (string.IsNullOrWhiteSpace(requestedName))
@@ -1452,7 +1431,7 @@ public class PandaPathMover : MonoBehaviour
         return null;
     }
 
-    // ---------- Turning helpers ----------
+   
 
     private Transform GetModel()
     {
@@ -1469,10 +1448,6 @@ public class PandaPathMover : MonoBehaviour
         }
     }
 
-    // Smoothly turns the model's yaw toward the target. It speeds up and
-    // slows down naturally, and copes with a target that keeps moving
-    // (no jumps when the path direction changes mid-turn).
-    // Returns how many degrees are still left to turn.
     private float TurnModelToward(Quaternion target, float smoothTime)
     {
         Transform model = GetModel();
@@ -1526,8 +1501,7 @@ public class PandaPathMover : MonoBehaviour
 
     private Quaternion GetSitFacingRotation()
     {
-        // Face back along the camera's view direction, so the panda
-        // looks straight into the shot wherever it is in the frame.
+       
         if (sitSquareToCamera && mainCamera != null)
             return FacingRotation(-mainCamera.transform.forward, sitAngleOffset);
 

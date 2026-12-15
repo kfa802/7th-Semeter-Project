@@ -18,17 +18,17 @@ public enum SceneChangeTiming
 public enum RevealStyle
 {
     Instant,
-    RiseFromGround,   // Rises up and settles with a small bounce.
-    GrowUp,           // Scales up from nothing with a little overshoot.
-    PopUp,            // Quick, bouncy pop (good for small props).
-    SproutUp          // Stretches up from the ground like a plant/building growing.
+    RiseFromGround,   
+    GrowUp,           
+    PopUp,          
+    SproutUp          
 }
 
 public enum RevealOrder
 {
-    ListOrder,        // In the order of the list / hierarchy.
-    Random,           // Shuffled.
-    FromCenterOut     // Nearest to the group's centre first, spreading outwards.
+    ListOrder,        
+    Random,           
+    FromCenterOut     
 }
 
 [System.Serializable]
@@ -197,8 +197,7 @@ public class DilemmaManager : MonoBehaviour
     // [SerializeField] private Ending lowHealthEnding;
 
     [Header("Narration")]
-    // Each Dilemma asset has its own 'Narration Clip'. It plays when the
-    // panel appears; the choice buttons stay locked until it has finished.
+   
 
     [Tooltip("Optional: the choice buttons to lock. Empty = every Button inside the Dilemma Panel.")]
     [SerializeField] private List<Button> choiceButtons = new();
@@ -238,12 +237,12 @@ public class DilemmaManager : MonoBehaviour
     private class PlayingSceneSound
     {
         public AudioSource source;
-        public float volume;   // its own volume (incl. fade-in), before ducking
+        public float volume;   
     }
 
     private readonly List<PlayingSceneSound> playingSceneSounds = new();
     private float sceneSoundsDuck = 1f;
-    private float sceneSoundsEndFade = 1f;   // 1 = normal, fades to 0 at the ending
+    private float sceneSoundsEndFade = 1f;   
     private bool sceneSoundsEnding;
 
     [Header("Subtitles")]
@@ -263,7 +262,6 @@ public class DilemmaManager : MonoBehaviour
     private Coroutine eventNarrationRoutine;
 
     // Important event narration: the panda takes no damage while it plays
-    // (animations, bamboo etc. keep going).
     public static bool IsImportantNarration { get; private set; }
     private bool pausedForEvent;
 
@@ -284,13 +282,13 @@ public class DilemmaManager : MonoBehaviour
     private bool choicesLocked;
     private bool eventNarrationPlaying;
 
-    /// <summary>True while the narration about the player's last choice plays.</summary>
+   
     public bool EventNarrationPlaying => eventNarrationPlaying;
 
-    /// <summary>True while ANY narration (dilemma or choice) is playing.</summary>
+
     public bool IsNarrating => narrationSource != null && narrationSource.isPlaying;
 
-    /// <summary>True while the narration plays and the choices are locked.</summary>
+   
     public bool ChoicesLocked => choicesLocked;
 
     [Header("Choice Click Sound")]
@@ -413,7 +411,7 @@ public class DilemmaManager : MonoBehaviour
         if (gameEnded || environment == null || dilemmaUI == null)
             return;
 
-        // Nothing starts (or counts down) until the intro/tutorial is over.
+   
         if (IntroSequence.IsPlaying)
             return;
 
@@ -444,14 +442,14 @@ public class DilemmaManager : MonoBehaviour
             );
         }
 
-        // Time at each temperature in this zone (for the 'Most Time' dilemmas).
+        // Time at each temperature in this zone
         DilemmaTriggerType range = RangeOf(environment.Temperature);
 
         if (range == DilemmaTriggerType.MostTimeHot) secondsHot += Time.deltaTime;
         else if (range == DilemmaTriggerType.MostTimeCold) secondsCold += Time.deltaTime;
         else secondsMild += Time.deltaTime;
 
-        // How long has it stayed in the SAME range without a break?
+       
         if (range != currentRange)
         {
             currentRange = range;
@@ -464,7 +462,7 @@ public class DilemmaManager : MonoBehaviour
                 completedDilemmas.Contains(dilemma))
                 continue;
 
-            // Only ONE 'Most Time...' dilemma per zone.
+           
             if (IsHurtDilemma(dilemma) && zonesWithHurtDilemma.Contains(currentZone))
                 continue;
 
@@ -482,7 +480,7 @@ public class DilemmaManager : MonoBehaviour
                     out float scheduledTime
                 );
 
-            // A dilemma with prerequisites must first be unlocked.
+       
             if (HasPrerequisites(dilemma) && !isScheduled)
                 continue;
 
@@ -533,7 +531,7 @@ public class DilemmaManager : MonoBehaviour
             return true;
         }
 
-        // Backward compatibility with the old single prerequisite.
+       
         return dilemma.prerequisiteDilemma != null;
     }
 
@@ -555,7 +553,7 @@ public class DilemmaManager : MonoBehaviour
             if (rule == null || rule.dilemma == null)
                 continue;
 
-            // The blocking dilemma must have been resolved.
+          
             if (!resolvedChoices.TryGetValue(
                     rule.dilemma,
                     out int selectedChoice))
@@ -648,12 +646,12 @@ public class DilemmaManager : MonoBehaviour
             case DilemmaTriggerType.MostTimeMild:
             case DilemmaTriggerType.MostTimeCold:
                 {
-                    // 1. Stayed in this range for 'Delay Seconds' in a row.
+                
                     if (currentRange == dilemma.triggerType &&
                         Time.time - inRangeSince >= dilemma.delaySeconds)
                         return true;
 
-                    // 2. Buffer: kept changing it - the range with the most time wins.
+                   
                     return Time.time - zoneEnteredTime >= decideAnywayAfter &&
                            MostTimeAt() == dilemma.triggerType;
                 }
@@ -686,7 +684,7 @@ public class DilemmaManager : MonoBehaviour
         return DilemmaTriggerType.MostTimeMild;
     }
 
-    // Which temperature did the player keep it at the longest?
+
     private DilemmaTriggerType MostTimeAt()
     {
         if (secondsHot >= secondsMild && secondsHot >= secondsCold)
@@ -759,8 +757,7 @@ public class DilemmaManager : MonoBehaviour
 
         TelemetryManager.Instance?.DilemmaShown(activeDilemmaNumber, dilemma.name);
 
-        // Narration: lock the buttons until it has played. Without a clip
-        // the buttons are available straight away.
+ 
         AudioClip narration = GetNarration(dilemma);
 
         if (narrationRoutine != null)
@@ -851,13 +848,13 @@ public class DilemmaManager : MonoBehaviour
 
         int number = activeDilemmaNumber;
         
-        // Lowercase fields = the English text, whatever language is being played.
+      
         string choiceLabel = choice == 0 ? resolvedDilemma.choiceA
                            : choice == 1 ? resolvedDilemma.choiceB
                            : resolvedDilemma.choiceC;
 
         if (string.IsNullOrWhiteSpace(choiceLabel))
-            choiceLabel = choiceName;   // falls back to A, B or C
+            choiceLabel = choiceName;  
 
         TelemetryManager.Instance?.DilemmaChoice(number, choiceLabel, choiceName);
 
@@ -881,7 +878,7 @@ public class DilemmaManager : MonoBehaviour
 
         activeDilemma = null;
 
-        // Important narration after this choice: keep the UI hidden
+        // Important narration after this choice: keeps the UI hidden
         // until it has been said.
         bool holdForNarration = gameEvent != null &&
                                 gameEvent.pauseGameWhileSpeaking &&
@@ -894,7 +891,7 @@ public class DilemmaManager : MonoBehaviour
 
         TelemetryManager.Instance?.DilemmaEnded(number);
 
-        // Scene changes for this choice (e.g. city and roads).
+     
         ApplySceneChanges(resolvedDilemma, choice);
 
         // Remove pending schedules for dilemmas that this choice blocks.
@@ -996,7 +993,7 @@ public class DilemmaManager : MonoBehaviour
         // Wait for the clip to finish (with a time limit, in case audio is muted/paused).
         float played = 0f;
 
-        // When does the last choice button appear? (0 = no 'Appear At' times set.)
+        
         float lastAppear = 0f;
         if (activeDilemma != null)
         {
@@ -1026,7 +1023,7 @@ public class DilemmaManager : MonoBehaviour
                         dilemmaUI.RevealChoice(i);
             }
 
-            // All buttons are up: let the player choose, even if the clip still plays.
+           
             if (!unlockedEarly && unlockWhenLastChoiceAppears && lastAppear > 0f &&
                 clipTime >= lastAppear + unlockAfterNarration)
             {
@@ -1074,7 +1071,7 @@ public class DilemmaManager : MonoBehaviour
         if (delay > 0f)
             yield return new WaitForSecondsRealtime(delay);
 
-        // Important information: no damage to the panda while it is said.
+       
         if (pauseGame)
             PauseForEvent();
 
@@ -1092,7 +1089,7 @@ public class DilemmaManager : MonoBehaviour
         {
             played += Time.unscaledDeltaTime;
 
-            // Follow the clip's own playback time, so subtitles stay in sync.
+
             UpdateSubtitle(subtitles, source.isPlaying ? source.time : clip.length, clip.length);
             yield return null;
         }
@@ -1116,7 +1113,7 @@ public class DilemmaManager : MonoBehaviour
         eventNarrationRoutine = null;
     }
 
-    // Shows the line that belongs to this moment of the clip (or nothing).
+    
     private void UpdateSubtitle(List<SubtitleLine> lines, float time, float clipLength)
     {
         if (subtitlePanel == null || subtitleText == null)
@@ -1198,7 +1195,7 @@ public class DilemmaManager : MonoBehaviour
     {
         choicesLocked = locked;
 
-        // Which buttons: the ones listed, or every Button in the dilemma panel.
+      
         if (choiceButtons != null && choiceButtons.Count > 0)
         {
             foreach (Button b in choiceButtons)
@@ -1232,10 +1229,10 @@ public class DilemmaManager : MonoBehaviour
     }
 
     // =========================================================
-    // SCENE CHANGES (city, roads, ...)
+    // SCENE CHANGES 
     // =========================================================
 
-    // choice = -1 means the dilemma was just shown.
+    
     private void ApplySceneChanges(Dilemma dilemma, int choice)
     {
         foreach (DilemmaSceneChange change in sceneChanges)
@@ -1277,7 +1274,7 @@ public class DilemmaManager : MonoBehaviour
                 obj.SetActive(false);
         }
 
-        // Start this change's sounds (city, road, ...).
+       
         if (change.sounds != null)
         {
             foreach (SceneChangeSound sound in change.sounds)
@@ -1298,7 +1295,6 @@ public class DilemmaManager : MonoBehaviour
             if (change.revealChildrenOneByOne && obj.transform.childCount > 0)
             {
                 // Hide the children, show the parent, then reveal
-                // each child in turn (e.g. building by building).
                 foreach (Transform child in obj.transform)
                 {
                     if (!child.gameObject.activeSelf)
@@ -1339,8 +1335,7 @@ public class DilemmaManager : MonoBehaviour
         if (sound.delay > 0f)
             yield return new WaitForSeconds(sound.delay);
 
-        // A separate sound object at the city/road position. It is not a
-        // child of the city/road, so hiding/revealing them can't stop it.
+        // A separate sound object at the city/road position. 
         GameObject soundObject = new GameObject(
             "SceneSound_" + (string.IsNullOrEmpty(sound.label) ? sound.clip.name : sound.label)
         );
@@ -1369,7 +1364,7 @@ public class DilemmaManager : MonoBehaviour
         playingSceneSounds.Add(playing);
         source.volume = playing.volume * sceneSoundsDuck;
 
-        // Loops start at a random point so they don't sound "restarted".
+        
         if (sound.loop)
             source.time = Random.Range(0f, sound.clip.length * 0.9f);
 
@@ -1378,7 +1373,7 @@ public class DilemmaManager : MonoBehaviour
         if (!sound.loop)
             Destroy(soundObject, sound.clip.length + 0.1f);
 
-        // Fade in.
+       
         float elapsed = 0f;
 
         while (sound.fadeInTime > 0f && elapsed < sound.fadeInTime && source != null)
@@ -1396,7 +1391,7 @@ public class DilemmaManager : MonoBehaviour
     {
         if (sceneSoundsEnding)
         {
-            // Ending: fade the city/road smoothly down to silence, then stop them.
+           
             sceneSoundsEndFade = Mathf.MoveTowards(
                 sceneSoundsEndFade, 0f,
                 Time.unscaledDeltaTime / Mathf.Max(gameAudioFadeOut, 0.01f));
@@ -1476,7 +1471,7 @@ public class DilemmaManager : MonoBehaviour
         Vector3 endScale = target.localScale;
         Quaternion endRotation = target.localRotation;
 
-        // Every object gets a slightly different duration and wobble direction.
+        
         float duration = change.revealDuration * Random.Range(
             1f - change.randomness,
             1f + change.randomness
@@ -1491,7 +1486,7 @@ public class DilemmaManager : MonoBehaviour
         if (wobbleAxis == Vector3.zero)
             wobbleAxis = Vector3.right;
 
-        // Apply the first frame before showing, so nothing flashes at full size.
+       
         ApplyReveal(target, change, 0f, endPosition, endScale, endRotation, wobbleAxis);
         obj.SetActive(true);
 
@@ -1565,7 +1560,6 @@ public class DilemmaManager : MonoBehaviour
             case RevealStyle.SproutUp:
                 {
                     // Height shoots up first, width follows a little later,
-                    // which reads as "growing out of the ground".
                     float height = EaseOutBack(t, s);
                     float width = EaseOutBack(Mathf.Clamp01(t * 1.15f - 0.1f), s * 0.5f);
 
@@ -1581,7 +1575,6 @@ public class DilemmaManager : MonoBehaviour
         target.position = position;
         target.localScale = scale;
 
-        // Wobble that fades out as the object settles.
         float wobble = change.wobbleAngle *
                        Mathf.Sin(t * Mathf.PI * 3f) *
                        (1f - t);
@@ -1604,7 +1597,7 @@ public class DilemmaManager : MonoBehaviour
             Destroy(effect, change.spawnEffectLifetime);
     }
 
-    // Goes slightly past 1 and comes back: a natural "settle" bounce.
+    
     private static float EaseOutBack(float t, float overshoot)
     {
         float u = t - 1f;
@@ -1706,7 +1699,7 @@ public class DilemmaManager : MonoBehaviour
             return false;
         }
 
-        // Backward compatibility with the old single prerequisite.
+        
         return nextDilemma.prerequisiteDilemma == resolvedDilemma &&
                ChoiceMatches(nextDilemma.prerequisiteChoice, choice);
     }
@@ -1755,7 +1748,7 @@ public class DilemmaManager : MonoBehaviour
         if (panda != null)
             panda.SilenceHeartbeat();
 
-        // The game ends: stop gameplay and fade out all its music/sounds.
+       
         StopGameForEnding();
 
         if (endingUI != null && endingPanel != null)
@@ -1770,7 +1763,7 @@ public class DilemmaManager : MonoBehaviour
             );
         }
 
-        // The ending's own music.
+      
         PlayEndingMusic(pendingEnding);
 
         Debug.Log(
@@ -1787,8 +1780,7 @@ public class DilemmaManager : MonoBehaviour
 
     private void StopGameForEnding()
     {
-        // City/road sounds fade out from their current (quiet) volume.
-        // Set before the narration stops, so they don't get loud first.
+       
         sceneSoundsEnding = true;
 
         StopEventNarration();

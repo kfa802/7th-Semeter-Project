@@ -1,15 +1,11 @@
 using UnityEngine;
 
-/// <summary>
-/// Makes a light flicker like a flame. Put it on the Point Light inside your lantern.
-/// The lantern model (the light's parent) glows and flickers too — found automatically.
-/// </summary>
 [RequireComponent(typeof(Light))]
 public class LanternFlicker : MonoBehaviour
 {
     public float baseIntensity = 4f;
     [Range(0f, 1f)] public float flickerAmount = 0.3f; // how strong the flicker is
-    public float flickerSpeed = 3f;                    // 2-5 = candle, 8+ = faulty bulb
+    public float flickerSpeed = 3f;                    
 
     [Header("Lantern glow")]
     public bool makeLanternGlow = true;

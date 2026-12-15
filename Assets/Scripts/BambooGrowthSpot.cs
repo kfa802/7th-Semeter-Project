@@ -122,9 +122,6 @@ public class BambooGrowthSpot : MonoBehaviour
     }
 
 
-    // =========================================================
-    // START
-    // =========================================================
 
     private void Start()
     {
@@ -280,8 +277,6 @@ public class BambooGrowthSpot : MonoBehaviour
     }
 
 
-    // Right-click this component in Play mode -> grow a bamboo here right
-    // away (no poop, no waiting), so you can watch and hear ONE bamboo grow.
     [ContextMenu("TEST: Grow bamboo here now")]
     private void TestGrowNow()
     {
@@ -320,8 +315,7 @@ public class BambooGrowthSpot : MonoBehaviour
         existingBamboo = null;
         occupied = false;
 
-        // Do not cancel a growth coroutine here.
-        // Free() is also called when bamboo is removed.
+ 
     }
 
 
@@ -426,12 +420,11 @@ public class BambooGrowthSpot : MonoBehaviour
         BambooPlant plant = holder.AddComponent<BambooPlant>();
         plant.Init(variedGrowTime);
 
-        // Growing sound partway through (only when growth isn't slow),
-        // and an optional sound when it has finished growing.
+        // Growing sound partway through (only when growth isn't slow)
         if (BambooManager.Instance != null)
             StartCoroutine(GrowthSoundRoutine(plant, variedGrowTime));
 
-        // Assign the new bamboo to this spot.
+        
         existingBamboo = holder;
 
         occupied = true;
@@ -462,7 +455,7 @@ public class BambooGrowthSpot : MonoBehaviour
         float furthestAnimation = 0f;
         AudioSource growingSource = null;
 
-        // Wait one frame so BambooPlant has started its Grow animation.
+        
         yield return null;
 
         Animator animator = plant != null
@@ -491,7 +484,6 @@ public class BambooGrowthSpot : MonoBehaviour
 
             bool fastEnough = speed >= manager.MinGrowthSpeedForSound;
 
-            // Is the grow animation playing, and how far is it?
             bool inGrowAnimation;
             float animationProgress;
 
@@ -518,8 +510,7 @@ public class BambooGrowthSpot : MonoBehaviour
                 animationProgress = 0f;
             }
 
-            // Start: the grow animation is playing at a good speed,
-            // and we're not too far into it.
+           
             if (!soundStarted &&
                 !manager.UseAnimationEventForGrowSound &&
                 inGrowAnimation &&

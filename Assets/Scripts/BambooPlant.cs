@@ -109,7 +109,7 @@ public class BambooPlant : MonoBehaviour
         if (HasAnimatorController())
             animator.speed = temperatureFactor;
 
-        // Use whichever is further along: the grow timer or the animation itself.
+       
         float animation = GrowAnimationProgress();
         float grown = Mathf.Max(progress, animation);
 
@@ -118,12 +118,12 @@ public class BambooPlant : MonoBehaviour
         {
             fullyGrown = true;
 
-            // Now it can be eaten: add it to the bamboo count.
+        
             if (BambooManager.Instance != null)
                 BambooManager.Instance.RefreshZoneStatistics();
         }
 
-        // 2. The animation (or the timer) is finished: switch to Idle/Windy.
+        
         if (grown >= 1f)
         {
             animationFinished = true;
@@ -140,7 +140,7 @@ public class BambooPlant : MonoBehaviour
 
                 if (stillInGrow)
                 {
-                    // Windy if it's cold, otherwise Idle - blended smoothly.
+                   
                     bool windy = animator.GetBool("IsWindy");
                     animator.CrossFadeInFixedTime(windy ? "Windy" : "Idle", blendToIdleTime, 0);
                 }

@@ -67,10 +67,7 @@ public class PandaFeedingZone : MonoBehaviour
 
     public bool IsEating => isEating;
 
-    /// <summary>
-    /// True when FeedPanda() would succeed right now
-    /// (same checks, but nothing is consumed).
-    /// </summary>
+  
     public bool CanFeed
     {
         get
@@ -93,11 +90,7 @@ public class PandaFeedingZone : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// True while the panda is visibly eating: from the moment it is fed
-    /// until the bamboo is gone AND the Animator has left the eat state.
-    /// (The feeding cooldown afterwards does not count.)
-    /// </summary>
+ 
     public bool IsEatingAnimationPlaying
     {
         get
@@ -128,8 +121,7 @@ public class PandaFeedingZone : MonoBehaviour
 
     public void FeedPanda()
     {
-        // Don't start eating while the panda is walking to a zone
-        // or the camera is still returning.
+       
         if (pathMover != null &&
             (pathMover.IsTravelling || pathMover.HasPendingTravel))
         {
@@ -191,10 +183,7 @@ public class PandaFeedingZone : MonoBehaviour
         eatingCoroutine = StartCoroutine(EatingSequence());
     }
 
-    /// <summary>
-    /// Stops eating immediately: clears the Eat trigger, stops the
-    /// bamboo sequence and removes the bamboo. Called when travel starts.
-    /// </summary>
+    
     public void CancelEating()
     {
         if (eatingCoroutine != null)
@@ -254,8 +243,7 @@ public class PandaFeedingZone : MonoBehaviour
                 groundRotation
             );
 
-            // Preserve the prefab's original world scale while
-            // it is on the ground.
+     
             Vector3 originalScale =
                 eatingBambooPrefab.transform.lossyScale;
 
@@ -317,8 +305,7 @@ public class PandaFeedingZone : MonoBehaviour
             );
         }
 
-        // The bamboo is at the paw now (or there is no bamboo visual):
-        // start the chewing sound.
+       
         PlayEatingSound();
 
         // Keep the bamboo visible for the configured total duration.
@@ -335,11 +322,9 @@ public class PandaFeedingZone : MonoBehaviour
             spawnedBamboo = null;
         }
 
-        // The visible eating is over (the Animator check in
-        // IsEatingAnimationPlaying covers any remaining eat animation).
+       
         eatingAnimationPhase = false;
 
-        // Keep the feeding lock active until the cooldown finishes.
         float remainingCooldown = nextAllowedEatingTime - Time.time;
 
         if (remainingCooldown > 0f)

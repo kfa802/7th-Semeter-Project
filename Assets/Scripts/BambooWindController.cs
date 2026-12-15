@@ -1,10 +1,5 @@
 using UnityEngine;
 
-/// <summary>
-/// Turns the windy bamboo animation on when the temperature is low.
-/// Put this on each bamboo object, or on the bamboo prefab, so bamboo that
-/// grows or spawns during play also reacts to the wind.
-/// </summary>
 public class BambooWindController : MonoBehaviour
 {
     [Header("Temperature")]
@@ -51,8 +46,7 @@ public class BambooWindController : MonoBehaviour
         if (randomizeStart)
             animator.Play(0, 0, Random.value);
 
-        // Set the correct state straight away, so new bamboo spawned
-        // in the cold starts windy immediately.
+
         isWindy = GetTemperature() < windyBelowTemperature;
         animator.SetBool(windyHash, isWindy);
     }

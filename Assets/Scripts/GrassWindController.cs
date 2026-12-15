@@ -1,11 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
-/// Turns the windy grass animation on when the temperature is low.
-/// Put this on a parent object that holds all your grass (or on a single grass object).
-/// It finds every Animator in its children and sets a bool parameter on them.
-/// </summary>
 public class GrassWindController : MonoBehaviour
 {
     [Header("Temperature")]
@@ -53,7 +48,7 @@ public class GrassWindController : MonoBehaviour
             }
         }
 
-        // Set the correct state straight away.
+       
         isWindy = GetTemperature() < windyBelowTemperature;
         ApplyToAll(isWindy);
     }

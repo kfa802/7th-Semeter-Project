@@ -4,19 +4,6 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 
-/// <summary>
-/// A speech bubble in the game world, above the panda, that pops up only
-/// when the panda feels bad (hungry, thirsty, too hot...). When the panda
-/// is content, or stands up and walks, the bubble shrinks away and is
-/// switched off completely.
-///
-/// The MAIN mood (the most serious one; if equal, the one that has lasted
-/// longest) is shown bigger and grows more intense the longer it lasts.
-///
-/// The bubble stays exactly where you placed it in the scene; this script
-/// only shows, hides and animates it. Drag the bubble (or its Canvas)
-/// into "Bubble Root".
-/// </summary>
 public class PandaMoodUI : MonoBehaviour
 {
     [Header("References")]
@@ -190,9 +177,9 @@ public class PandaMoodUI : MonoBehaviour
     {
         public string text;
         public string emoji;
-        public int priority;   // higher = more important
+        public int priority;   
         public bool urgent;
-        public float duration;  // seconds it has lasted
+        public float duration;  
     }
 
     private readonly List<Mood> moods = new List<Mood>();
@@ -201,13 +188,13 @@ public class PandaMoodUI : MonoBehaviour
 
     private Vector3 baseScale = Vector3.one;
 
-    private Vector2 bubbleMinSize;      // the size you made it in the scene
+    private Vector2 bubbleMinSize;    
     private Vector2 textMinSize;
     private Vector2 resizeVelocity;
     private bool textStretchesWithBubble;
     private int shownMoodCount;
-    private int longestShownMood;    // letters in the longest mood shown
-    private float mainTextSize = 100f;  // current size % of the main mood text
+    private int longestShownMood;    
+    private float mainTextSize = 100f; 
 
     // The mood text / glow, when they are NOT inside the bubble, are
     // hidden and animated together with it.
@@ -215,7 +202,7 @@ public class PandaMoodUI : MonoBehaviour
     private bool glowSeparate;
     private Vector3 textBaseScale = Vector3.one;
     private Vector3 glowBaseScale = Vector3.one;
-    private float visible;          // 0 = hidden, 1 = fully popped in
+    private float visible;         
     private bool wantVisible;
     private float badSince = -1f;
     private float shownSince;
@@ -224,12 +211,12 @@ public class PandaMoodUI : MonoBehaviour
 
     private readonly Dictionary<string, float> moodStart = new Dictionary<string, float>();
     private readonly List<string> toRemove = new List<string>();
-    private float mainMoodDuration;   // seconds the main mood has lasted
-    private float wave;               // 0..1 pulse wave, shared by bubble and text
+    private float mainMoodDuration;   
+    private float wave;              
     private Canvas[] bubbleCanvases;
     private Graphic[] bubbleGraphics;
     private bool bubbleOn = true;
-    private float pulseStrength;   // 0..1, smoothed
+    private float pulseStrength;   
     private float pulsePhase;
     private Color bubbleBaseColor = Color.white;
 
@@ -273,8 +260,7 @@ public class PandaMoodUI : MonoBehaviour
             glowImage.raycastTarget = false;
             glowImage.color = new Color(glowColor.r, glowColor.g, glowColor.b, 0f);
         }
-        // What to switch off when hidden. If this script sits inside the
-        // bubble, only its visuals are switched off (so the script keeps running).
+       
         bubbleCanvases = bubbleRoot.GetComponentsInChildren<Canvas>(true);
         bubbleGraphics = bubbleRoot.GetComponentsInChildren<Graphic>(true);
 
@@ -302,7 +288,7 @@ public class PandaMoodUI : MonoBehaviour
             glowBaseScale = glowImage.transform.localScale;
         }
 
-        bubbleRoot.localScale = Vector3.zero;   // start hidden
+        bubbleRoot.localScale = Vector3.zero;   
         SetBubbleOn(false);
     }
 
@@ -313,7 +299,7 @@ public class PandaMoodUI : MonoBehaviour
 
         bubbleOn = on;
 
-        // Text and glow outside the bubble: switch them off too.
+       
         if (textSeparate && moodText != null)
             moodText.enabled = on && !useIcons;
 
@@ -349,8 +335,7 @@ public class PandaMoodUI : MonoBehaviour
 
         bool somethingWrong = BuildMoods();
 
-        // Decide whether the bubble should be open.
-        // Includes standing up: the journey starts with the stand-up animation.
+        
         bool travelling = hideWhileTravelling && pandaPathMover != null &&
                           (pandaPathMover.IsTravelling || pandaPathMover.HasPendingTravel);
 
@@ -396,7 +381,7 @@ public class PandaMoodUI : MonoBehaviour
 
         ResizeToText();
 
-        // Pop in with a little overshoot, shrink away smoothly.
+        
         float scale = wantVisible ? EaseOutBack(visible) : EaseIn(visible);
 
         bounceTimer += Time.deltaTime;
@@ -408,7 +393,7 @@ public class PandaMoodUI : MonoBehaviour
             : 0f;
 
         // Nothing pulses until the feeling has lasted 'Pulse After' seconds.
-        // From then on, worse feelings (very hungry, heat damage) start stronger.
+
         if (wantVisible && mainMoodDuration >= pulseAfter)
             target = Mathf.Max(target, mainSeverity);
 
@@ -473,7 +458,7 @@ public class PandaMoodUI : MonoBehaviour
         if (panda.IsStressed)
             Add("STRESSED", "😰", 50, false);
 
-        // How long has each mood lasted? (Forget moods that are gone.)
+       
         for (int i = 0; i < moods.Count; i++)
         {
             Mood m = moods[i];
@@ -499,7 +484,7 @@ public class PandaMoodUI : MonoBehaviour
         foreach (string key in toRemove)
             moodStart.Remove(key);
 
-        // Most serious first; if equally serious, the one that has lasted longest.
+       
         moods.Sort((a, b) =>
         {
             int byPriority = b.priority.CompareTo(a.priority);
@@ -513,7 +498,7 @@ public class PandaMoodUI : MonoBehaviour
         for (int i = 0; i < count; i++)
             mainSeverity = Mathf.Max(mainSeverity, SeverityOf(moods[i].text));
 
-        // The feelings in the bubble, most important first (kept while it shrinks away).
+       
         if (count > 0)
         {
             shownFeelings.Clear();
@@ -521,7 +506,7 @@ public class PandaMoodUI : MonoBehaviour
                 shownFeelings.Add(moods[i].text);
         }
 
-        // Remember for resizing (kept while the bubble shrinks away).
+
         if (count > 0)
         {
             shownMoodCount = count;
@@ -547,7 +532,7 @@ public class PandaMoodUI : MonoBehaviour
 
             if (i == 0)
             {
-                // MAIN mood: bigger, bolder and redder the longer it lasts.
+              
                 float intensity = Mathf.Clamp01(m.duration / Mathf.Max(0.1f, pulseAfter + fullPulseAfter));
                 float size = Mathf.Lerp(mainSizeStart, mainSizeMax, intensity)
                              + mainTextPulse * wave * pulseStrength;
@@ -571,7 +556,7 @@ public class PandaMoodUI : MonoBehaviour
             }
         }
 
-        // Bounce when a new problem appears while the bubble is open.
+        
         if (visible > 0.9f)
         {
             foreach (string m in current)
@@ -597,7 +582,7 @@ public class PandaMoodUI : MonoBehaviour
 
             lastText = text;
 
-            // Show the images for the moods on screen.
+           
             SetIcons();
         }
 
@@ -605,13 +590,12 @@ public class PandaMoodUI : MonoBehaviour
     }
 
     // Turns on exactly the icons for the moods shown in the bubble.
-    // (Kept as they are while the bubble shrinks away.)
     private void SetIcons()
     {
         if (!useIcons)
             return;
 
-        // Which feelings to show: all of them, or one at a time.
+       
         HashSet<string> show = new HashSet<string>();
 
         if (switchBetweenFeelings && shownFeelings.Count > 0)
@@ -620,7 +604,6 @@ public class PandaMoodUI : MonoBehaviour
             show.UnionWith(shownFeelings);
 
         // Collect the images that should be on, then switch each image only once
-        // (an image can be in two lists, e.g. Bamboo1 in Hungry and Very Hungry).
         HashSet<GameObject> on = new HashSet<GameObject>();
 
         if (show.Contains("HUNGRY")) AddAll(on, hungryIcons);
@@ -758,19 +741,19 @@ public class PandaMoodUI : MonoBehaviour
 
     private void ResizeToText()
     {
-        // With icons the bubble keeps the size you gave it.
+       
         if (useIcons || moodText == null)
             return;
 
         if (!growWithText || bubbleRect == null || string.IsNullOrEmpty(moodText.text))
             return;
 
-        // Percent bigger than the size you made it in the scene.
+      
         Vector2 grow = new Vector2(
             1f + (longestShownMood > longWordLetters ? wideForLongWord / 100f : 0f),
             1f + Mathf.Max(0, shownMoodCount - 1) * tallerPerExtraMood / 100f);
 
-        // Grow along with the main mood's text as it gets bigger and pulses.
+      
         float textGrowth = mainTextSize / Mathf.Max(1f, mainSizeStart) - 1f;
         grow *= 1f + Mathf.Max(0f, textGrowth) * growWithMainText / 100f;
 
@@ -783,7 +766,7 @@ public class PandaMoodUI : MonoBehaviour
         bubbleRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, size.x);
         bubbleRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, size.y);
 
-        // The text box grows by the same amount, so the text has room too.
+     
         if (!textStretchesWithBubble)
         {
             Vector2 textSize = Vector2.Scale(textMinSize, new Vector2(

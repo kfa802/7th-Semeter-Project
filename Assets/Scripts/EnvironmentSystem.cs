@@ -1,11 +1,5 @@
 using UnityEngine;
 
-/// <summary>
-/// Runs the environment for the zone the panda is currently in.
-/// ALL settings (start temperature, water, growth, thresholds...) live on
-/// each EcosystemZone. This script only holds the active zone's values at
-/// runtime, so there is nothing to tune here except the travel speed.
-/// </summary>
 public class EnvironmentSystem : MonoBehaviour
 {
     public static EnvironmentSystem Instance { get; private set; }
@@ -106,14 +100,10 @@ public class EnvironmentSystem : MonoBehaviour
 
     private EcosystemZone activeZone;
 
-    // The zone the panda was last in (used if a choice happens while travelling).
     private EcosystemZone lastZone;
 
     public EcosystemZone ActiveZone => activeZone;
 
-    // =========================================================
-    // RUNTIME VALUES (copied from the active zone - not tuned here)
-    // =========================================================
 
     // Temperature.
     private float minTemperature = -15f;
@@ -145,7 +135,7 @@ public class EnvironmentSystem : MonoBehaviour
     private float coldWaterLossSpeed = 5f;
     private float coldWaterLossPower = 1f;
 
-    // Pollution.
+    // Pollution
     private float pollution = 0f;
 
     // =========================================================
@@ -162,20 +152,20 @@ public class EnvironmentSystem : MonoBehaviour
     public float TemperatureGrowthFactor { get; private set; } = 1f;
 
     // Temperature limits of the active zone (used by TemperatureFeedback).
-    /// <summary>Above this, bamboo grows slower.</summary>
+  
     public float BambooIdealMax => fastAbove;
-    /// <summary>Below this, bamboo grows slower.</summary>
+  
     public float BambooIdealMin => slowBelow;
-    /// <summary>At or above this, water evaporates.</summary>
+  
     public float WaterEvaporatesAbove => hotWaterStartTemperature;
-    /// <summary>At or below this, water freezes.</summary>
+   
     public float WaterFreezesBelow => coldWaterLossStartTemperature;
-    /// <summary>Water refills at full speed between these two.</summary>
+   
     public float WaterComfortMin => comfortableWaterMinTemperature;
     public float WaterComfortMax => comfortableWaterMaxTemperature;
 
     // =========================================================
-    // FEEDBACK STATES (read by ResourceFeedback)
+    // FEEDBACK STATES 
     // =========================================================
 
     public enum WaterTrendType
@@ -194,10 +184,10 @@ public class EnvironmentSystem : MonoBehaviour
         TooHot
     }
 
-    /// <summary>What is happening to the water right now (set in UpdateWater).</summary>
+    
     public WaterTrendType WaterTrend { get; private set; } = WaterTrendType.None;
 
-    /// <summary>How the temperature affects bamboo growth right now.</summary>
+    
     public GrowthConditionType GrowthCondition
     {
         get
@@ -224,9 +214,7 @@ public class EnvironmentSystem : MonoBehaviour
         }
     }
 
-    // =========================================================
-    // UNITY
-    // =========================================================
+ 
 
     private void Awake()
     {
@@ -247,8 +235,7 @@ public class EnvironmentSystem : MonoBehaviour
 
     private void Update()
     {
-        // Temperaturen bevæger sig automatisk mod destinationens
-        // temperatur, mens pandaen rejser.
+        
         if (isTravelling)
         {
             float before = temperature;
@@ -296,7 +283,7 @@ public class EnvironmentSystem : MonoBehaviour
         if (zone == null)
             return;
 
-        // Already in this zone: do NOT reload the saved values.
+      
         if (zone == activeZone)
             return;
 
@@ -416,8 +403,6 @@ public class EnvironmentSystem : MonoBehaviour
         SetTemperature(temperature + amount, source);
     }
 
-    // 1 = normal speed. Below 'Slow Below' it drops (quickly) towards
-    // 'Slowest Speed'; above 'Fast Above' it rises towards 'Fastest Speed'.
     private float GetTemperatureGrowthFactor()
     {
         return GetTemperatureCurve() * overallGrowthSpeed;
@@ -453,7 +438,7 @@ public class EnvironmentSystem : MonoBehaviour
             return;
 
         // Frost: det rene vand fryser til, så mængden falder.
-        // Jo koldere, jo hurtigere (samme kurve som ved varme).
+        // Jo koldere, jo hurtigere
         if (temperature <= coldWaterLossStartTemperature)
         {
             float coldRange = Mathf.Max(
@@ -571,7 +556,6 @@ public class EnvironmentSystem : MonoBehaviour
     // =========================================================
 
     // Pollution follows the zone's baseline for the current temperature
-    // (plus any extra from events), moving there gradually.
     private void UpdatePollution()
     {
         if (activeZone == null)
@@ -581,8 +565,7 @@ public class EnvironmentSystem : MonoBehaviour
 
         float target = activeZone.GetTargetPollution(temperature);
 
-        // How extreme is the temperature? 0 at the calm temperature,
-        // 1 at the zone's hottest or coldest end.
+
         float extreme = temperature >= calmTemperature
             ? Mathf.InverseLerp(calmTemperature, Mathf.Max(maxTemperature, calmTemperature + 0.01f), temperature)
             : Mathf.InverseLerp(calmTemperature, Mathf.Min(minTemperature, calmTemperature - 0.01f), temperature);
@@ -629,7 +612,7 @@ public class EnvironmentSystem : MonoBehaviour
         reducedSoFar[activeZone] = done + step;
     }
 
-    /// <summary>Sets the extra disturbance so the current pollution becomes 'value' (0-1).</summary>
+    
     public void SetPollution(float value)
     {
         if (activeZone == null)
@@ -644,10 +627,7 @@ public class EnvironmentSystem : MonoBehaviour
         activeZone.disturbanceFromEvents = Mathf.Clamp01(value) * 100f - baselineNow;
     }
 
-    /// <summary>
-    /// Adds extra disturbance to the zone (amount in 0-1, e.g. 0.3 = +30%),
-    /// on top of its temperature baseline. Used by GameEvents.
-    /// </summary>
+ 
     public void ChangePollution(float amount)
     {
         if (Mathf.Approximately(amount, 0f))
@@ -666,7 +646,6 @@ public class EnvironmentSystem : MonoBehaviour
             zone.disturbanceFromEvents + amount * 100f, -100f, 100f);
 
         // Jump straight to the new level, so the meter clearly shoots up
-        // (instead of creeping there at the normal slow speed).
         float newPollution = zone.GetTargetPollution(
             zone == activeZone ? temperature : zone.temperature);
 
@@ -693,20 +672,19 @@ public class EnvironmentSystem : MonoBehaviour
 
         if (distance < 0f || transitionStartDistance <= 0.01f)
         {
-            // Backup: time-based.
+     
             transitionTimer += Time.deltaTime;
             return Mathf.Clamp01(transitionTimer / temperatureTransitionTime);
         }
 
         float progress = 1f - Mathf.Clamp01(distance / transitionStartDistance);
 
-        // Never go backwards (e.g. if the path curves away for a moment).
+      
         transitionProgress = Mathf.Max(transitionProgress, progress);
         return transitionProgress;
     }
 
-    // Straight-line distance from the panda to the destination zone's edge.
-    // -1 if it can't be measured.
+ 
     private float DistanceToTargetZone()
     {
         if (panda == null)
