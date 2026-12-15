@@ -27,7 +27,7 @@ public class RoadToTerrain : MonoBehaviour
     [Tooltip("Distance over which the terrain blends back to its original shape (m)")]
     public float blendDistance = 4f;
 
-    // Original (flat) meshes, kept so the fit can be re-run cleanly.
+    // Original meshes, kept so the fit can be re-run cleanly.
     [SerializeField, HideInInspector] List<MeshFilter> filters = new List<MeshFilter>();
     [SerializeField, HideInInspector] List<Mesh> originals = new List<Mesh>();
 
@@ -159,8 +159,6 @@ public class RoadToTerrain : MonoBehaviour
             originals.Add(mf.sharedMesh);
         }
 
-        // The road was modelled flat, so a vertex's height above the root's
-        // y position is its height above the road plane (curb, paint, etc.).
         float baseY = transform.position.y;
         int count = 0;
 
@@ -184,7 +182,7 @@ public class RoadToTerrain : MonoBehaviour
             for (int v = 0; v < verts.Length; v++)
             {
                 Vector3 w = t.TransformPoint(verts[v]);
-                if (!TerrainAt(w, terrains)) continue;       // off the terrain - leave as is
+                if (!TerrainAt(w, terrains)) continue;       
                 float above = w.y - baseY;
                 w.y = SmoothHeight(w, terrains) + above + lift;
                 verts[v] = t.InverseTransformPoint(w);

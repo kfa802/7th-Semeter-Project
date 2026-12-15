@@ -442,8 +442,6 @@ public class TelemetryManager : MonoBehaviour
     // =====================================================
     // DILEMMAS (dilemmas.csv, one row per dilemma shown)
     // =====================================================
-
-    /// <summary>Kept so DilemmaManager still compiles. No columns are needed any more.</summary>
     public void DeclareDilemmas(int count) { }
 
     private DilemmaRecord GetRecord(int number)
@@ -507,7 +505,7 @@ public class TelemetryManager : MonoBehaviour
 
     private void WriteDilemma(DilemmaRecord r)
     {
-        if (r.written || r.order == 0) return;   // never shown = no row
+        if (r.written || r.order == 0) return;   
         r.written = true;
 
         string line = string.Join(Sep.ToString(),
@@ -723,8 +721,7 @@ public class TelemetryManager : MonoBehaviour
         LogSeries("Temperature", Num(value, 1), value, "start", Now);
     }
 
-    /// <summary>Call on every temperature change. Rapid changes (slider
-    /// drag, travel) are merged into one entry once the value settles.</summary>
+    /// <summary>Call on every temperature change. Rapid changes are merged into one entry once the value settles.</summary>
     public void LogTemperature(float value, string source)
     {
         if (!SessionActive) return;
@@ -743,8 +740,6 @@ public class TelemetryManager : MonoBehaviour
                   tempPendingSource, tempPendingTime);
     }
 
-    /// <summary>Writes out all running values and lets them continue.
-    /// Used when the app is paused, so little is lost if it gets killed.</summary>
     private void FlushOpenEntries()
     {
         float now = Now;
@@ -787,7 +782,6 @@ public class TelemetryManager : MonoBehaviour
         }
         catch (Exception e)
         {
-            // Lines stay in memory and are retried next time.
             Debug.LogError("[Telemetry] Could not write timeseries.csv: " + e.Message);
         }
     }
@@ -816,7 +810,6 @@ public class TelemetryManager : MonoBehaviour
         }
     }
 
-    // iPads can kill apps without warning, so save whenever the app pauses.
     private void OnApplicationPause(bool paused)
     {
         if (!paused || !SessionActive) return;
@@ -881,7 +874,6 @@ public class TelemetryManager : MonoBehaviour
         }
         catch (Exception e)
         {
-            // On a PC this happens if the CSV is open in Excel. Close it.
             Debug.LogError("[Telemetry] Could not write participants.csv: " + e.Message);
         }
     }

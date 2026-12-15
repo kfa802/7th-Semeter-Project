@@ -5,8 +5,8 @@ using UnityEngine;
 /// (and the zone is polluted), and fades out when the panda leaves.
 ///
 /// Two ways to detect the panda:
-///  - Default: uses environment.ActiveZone (your existing system).
-///  - Use Trigger = on: put a Collider with "Is Trigger" on this object (covering the zone),
+///  - Default: uses environment.ActiveZone.
+///  - Use Trigger = on: put a Collider with "Is Trigger" on this object,
 ///    and give the panda the tag below + a Rigidbody/CharacterController.
 /// </summary>
 public class PollutionParticles : MonoBehaviour
@@ -104,8 +104,7 @@ public class PollutionParticles : MonoBehaviour
         float rawPollution = inZone ? Mathf.Clamp01(environment.Pollution) : 0f;
         bool shouldShow = inZone && rawPollution > pollutionThreshold;
 
-        // Start the system the moment the panda enters. It is still invisible
-        // (alpha 0), so Prewarm can fill the zone without a pop, then it fades in.
+        // Start the system the moment the panda enters
         if (shouldShow && !pollutionParticles.isPlaying)
         {
             currentFade = 0f;

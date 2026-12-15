@@ -2,14 +2,6 @@ using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.Serialization;
 
-/// <summary>
-/// Looping background sounds that blend with the temperature:
-/// winter wind when cold, birds in the comfortable middle, and a
-/// deadly-heat sound when hot. All three loop all the time; only their
-/// volumes change, so the blend between them is smooth.
-///
-/// Put this on an empty GameObject (e.g. "Ambience").
-/// </summary>
 public class TemperatureAmbience : MonoBehaviour
 {
     [Header("Clips (looping)")]
@@ -114,7 +106,7 @@ public class TemperatureAmbience : MonoBehaviour
         if (dilemmaManager == null)
             dilemmaManager = FindFirstObjectByType<DilemmaManager>();
 
-        // Start at the right mix (silent), so it fades in correctly.
+        // Start at the right mix, so it fades in correctly.
         CalculateTargets(out windLevel, out birdsLevel, out heatLevel);
     }
 
@@ -165,8 +157,7 @@ public class TemperatureAmbience : MonoBehaviour
 
         float overall = fadeIn * travelMultiplier * narrationMultiplier;
 
-        // Square root = "equal power" blend: the total loudness stays
-        // even while two sounds cross-fade (no dip in the middle).
+
         SetVolume(windSource, Mathf.Sqrt(windLevel) * windVolume * overall);
         SetVolume(birdsSource, Mathf.Sqrt(birdsLevel) * birdsVolume * Smooth(birdsPollutionMultiplier) * overall);
         SetVolume(heatSource, Mathf.Sqrt(heatLevel) * heatVolume * overall);
@@ -248,7 +239,7 @@ public class TemperatureAmbience : MonoBehaviour
 
         source.volume = volume;
 
-        // Pause silent loops to save a little work; resume when needed.
+        // Pause silent loops, resume when needed.
         if (volume <= 0.001f && source.isPlaying)
             source.Pause();
         else if (volume > 0.001f && !source.isPlaying)

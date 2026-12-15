@@ -3,7 +3,7 @@ using UnityEngine.SceneManagement;
 using TMPro;
 
 /// <summary>
-/// Startmenu: flagene vælger sprog (gemmes), START åbner den valgte scene.
+/// Startmenu: flagene vælger sprog, START åbner den valgte scene.
 ///
 /// On Click () på knapperne:
 ///   Engelsk flag  → StartMenu.SelectEnglish

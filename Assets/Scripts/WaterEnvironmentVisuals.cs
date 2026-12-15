@@ -1,7 +1,5 @@
 using UnityEngine;
 
-// Add to the Water object that uses WaterShader2.
-// Reads the same active-environment values as TemperatureVisuals.
 [DisallowMultipleComponent]
 [RequireComponent(typeof(Renderer))]
 public class WaterEnvironmentVisuals : MonoBehaviour
@@ -80,7 +78,6 @@ public class WaterEnvironmentVisuals : MonoBehaviour
 
     private void Awake()
     {
-        // Capture before TemperatureVisuals changes the light in Start.
         if (sunLight != null)
         {
             initialSunColor = sunLight.color;
@@ -100,7 +97,6 @@ public class WaterEnvironmentVisuals : MonoBehaviour
             return;
         }
 
-        // A private copy keeps the asset and other water objects unchanged.
         runtimeMaterial = new Material(originalMaterial);
         runtimeMaterial.name = originalMaterial.name + " (Water Environment Runtime)";
         waterRenderer.sharedMaterial = runtimeMaterial;
@@ -169,8 +165,8 @@ public class WaterEnvironmentVisuals : MonoBehaviour
     {
         float temperature = Temperature;
 
-        // Without its own zone, the old behaviour: reset the ice when the
-        // panda changes zone. With its own zone, the ice simply stays.
+        // Without its own zone, the old behaviour, reset the ice when the panda changes zone. 
+        // With its own zone, the ice simply stays.
         if (zone == null)
         {
             EcosystemZone currentZone = environment.ActiveZone;
@@ -184,7 +180,7 @@ public class WaterEnvironmentVisuals : MonoBehaviour
 
         if (!waterLevelInitialized)
         {
-            // Start already frozen if this zone starts cold (no thaw-in at load).
+            // Start already frozen if this zone starts cold
             iceAmount = zone != null ? TargetIce(temperature) : 0f;
             waterLevelInitialized = true;
         }

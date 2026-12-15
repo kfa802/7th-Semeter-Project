@@ -2,7 +2,6 @@ using System.Collections;
 using UnityEngine;
 
 // Drives a car along a list of waypoints.
-// Put this on the PARENT object of the car model (see setup steps).
 public class WaypointCar : MonoBehaviour
 {
     [Header("Route")]
@@ -172,17 +171,16 @@ public class WaypointCar : MonoBehaviour
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, turnSpeed * dt);
         }
 
-        // Drive forward the way the car is facing (gives nice curved turns)
+        // Drive forward the way the car is facing 
         float step = speed * dt;
         transform.position += transform.forward * step;
-        // Follow the height of the waypoints (for hills)
+        // Follow the height of the waypoints
         Vector3 pos = transform.position;
         pos.y = Mathf.Lerp(pos.y, target.y, 5f * dt);
         transform.position = pos;
 
         SpinWheels(step);
 
-        // Arrived? Go to the next waypoint
         if (direction.magnitude < reachDistance)
         {
             currentIndex++;
@@ -205,7 +203,7 @@ public class WaypointCar : MonoBehaviour
         }
     }
 
-    // Draws the route as yellow lines in the Scene view
+    // Draw the route as yellow lines in the Scene view
     void OnDrawGizmos()
     {
         if (waypoints == null || waypoints.Length < 2) return;

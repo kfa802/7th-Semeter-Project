@@ -3,20 +3,6 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using TMPro;
 
-/// <summary>
-/// Ultra-short messages next to the thermometer that explain what the
-/// temperature is doing, e.g. "Above 25°C water evaporates".
-///
-/// Messages ONLY show when they matter (one line each, max two):
-///  - WATER: only when there is little or no water. Says whether it is
-///    draining (too hot / freezing), refilling slowly, or refilling (green).
-///  - BAMBOO: only when bamboo is low (or the panda is hungry with nothing
-///    to eat) AND the temperature slows its growth. A short green message
-///    confirms it when the player fixes the temperature.
-/// While dragging the slider it reacts instantly.
-///
-/// Put this on a UI object next to the thermometer, with a TMP text.
-/// </summary>
 [RequireComponent(typeof(CanvasGroup))]
 public class TemperatureFeedback : MonoBehaviour
 {
@@ -74,7 +60,6 @@ public class TemperatureFeedback : MonoBehaviour
     private string shownText;
     private string candidateText;
 
-    // Does the line on screen tell the player something is wrong (orange)?
     private bool builtBad;
     private bool candidateBad;
     private bool shownBad;
@@ -126,7 +111,7 @@ public class TemperatureFeedback : MonoBehaviour
 
     private void Update()
     {
-        // An ending has started: clear and hide every warning.
+        // An ending has started: clear and hide every warning
         if (panda != null && panda.EndingReached)
         {
             HideForEnding();
@@ -142,7 +127,6 @@ public class TemperatureFeedback : MonoBehaviour
         if (env != null && env.ActiveZone != null && !IsBusy())
             text = BuildText(env);
 
-        // Wait until the situation has lasted a moment (live while dragging).
         bool live = dragging || Time.unscaledTime - lastDragTime < afterDragTime;
 
         if (text != candidateText)
@@ -168,7 +152,6 @@ public class TemperatureFeedback : MonoBehaviour
 
         UpdateVisuals();
 
-        // A warning on screen = ask the player to adjust the temperature.
         SliderHintArrow.SetTemperaturePrompt(this, shownText != null && shownBad);
     }
 
@@ -186,8 +169,7 @@ public class TemperatureFeedback : MonoBehaviour
 
         if (env.Water < waterLowBelow)
         {
-            // Decided by the temperature (not the water trend), so it is
-            // still right when the water is already at 0.
+            // Decided by the temperature, so it is still right when the water is already at 0.
             if (temp >= env.WaterEvaporatesAbove)
                 waterLine = Colour(Format(waterEvaporates, env.WaterEvaporatesAbove), badColor);
             else if (temp <= env.WaterFreezesBelow)
@@ -196,8 +178,8 @@ public class TemperatureFeedback : MonoBehaviour
                 waterLine = Colour(Format(waterRefillsSlowly, env.WaterComfortMin), badColor);
             else if (temp <= env.WaterComfortMax)
                 waterLine = Colour(Format(waterGood, env.WaterComfortMin, env.WaterComfortMax), goodColor);
-            // Between the comfortable range and evaporation the water holds
-            // steady, so there is nothing to say.
+            // Between the comfortable range and evaporation the water holds steady, 
+            // so there is nothing to say.
         }
 
         // ---------- BAMBOO: only when bamboo is low ----------
@@ -218,7 +200,6 @@ public class TemperatureFeedback : MonoBehaviour
         }
         else
         {
-            // The player fixed the temperature while bamboo was low: confirm it.
             if (bambooProblemShown && bambooBad == null)
                 SetGood(Format(bambooGood, env.BambooIdealMin, env.BambooIdealMax));
 
@@ -228,7 +209,7 @@ public class TemperatureFeedback : MonoBehaviour
                 bambooLine = Colour(goodText, goodColor);
         }
 
-        // ---------- Combine (one or two lines) ----------
+        // ---------- Combine ----------
         if (waterLine != null && bambooLine != null)
             return waterLine + "\n" + bambooLine;
 

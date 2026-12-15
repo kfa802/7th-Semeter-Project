@@ -4,6 +4,8 @@ using UnityEngine.Rendering;
 [DefaultExecutionOrder(100)]
 [DisallowMultipleComponent]
 [RequireComponent(typeof(WaterEnvironmentVisuals), typeof(MeshFilter))]
+
+// Made using youTube tutorial by Game Dev Brotherhood: https://www.youtube.com/watch?v=ILmSkM7yKD4
 public class WaterSurfaceDetails : MonoBehaviour
 {
     [SerializeField] private Shader surfaceShader;
@@ -94,7 +96,6 @@ public class WaterSurfaceDetails : MonoBehaviour
         }
         if(foundShore)
         {
-            // Two-pass chamfer distance to land, including islands.
             for(int y=0;y<size;y++) for(int x=0;x<size;x++)
             {
                 int i=y*size+x;

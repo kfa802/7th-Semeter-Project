@@ -139,13 +139,13 @@ public class SliderHandlePulse : MonoBehaviour
             fadeSpeed * Time.unscaledDeltaTime
         );
 
-        // Smooth 0..1 wave.
+        // Smooth 0..1 wave
         float wave = 0.5f - 0.5f * Mathf.Cos(now * pulseSpeed * Mathf.PI * 2f);
 
-        // Handle pulse.
+        // Handle pulse
         handle.localScale = baseScale * (1f + scaleAmount * wave * intensity);
 
-        // Glow follows the handle and pulses.
+        // Glow follows the handle and pulses
         UpdateGlow(wave);
     }
 
@@ -167,7 +167,6 @@ public class SliderHandlePulse : MonoBehaviour
 
         glowRect = (RectTransform)glow.transform;
 
-        // Sibling of the handle, placed just BEHIND it.
         glowRect.SetParent(handle.parent, false);
         glowRect.SetSiblingIndex(handle.GetSiblingIndex());
 
@@ -189,7 +188,7 @@ public class SliderHandlePulse : MonoBehaviour
         // Center on the handle, wherever the slider has moved it.
         glowRect.position = handle.TransformPoint(handle.rect.center);
 
-        // Size from the handle's visible size (works with scaled handles).
+        // Size from the handle's visible size
         Vector3 scale = handle.lossyScale;
         Vector3 parentScale = glowRect.parent.lossyScale;
 

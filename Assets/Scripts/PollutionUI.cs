@@ -135,8 +135,7 @@ public class PollutionUI : MonoBehaviour
     private bool lastMoveWasUp = true;
     private float lastShownPollution = -1f;
     private float litUntil;
-    private float bigMove;              // 0..1 how much it pulses (only for faster changes)
-
+    private float bigMove;              // 0..1 how much it pulses
     private float riseSpeed;          // pollution per second while rising
     private bool rising;
     private AudioSource riseSource;
@@ -255,7 +254,7 @@ public class PollutionUI : MonoBehaviour
             speed * Time.deltaTime
         );
 
-        // Arrived at the new value: stop rising (and the looping sound).
+        // Arrived at the new value: stop rising
         if (rising && displayedPollution >= targetPollution - 0.0005f)
         {
             rising = false;
@@ -344,7 +343,7 @@ public class PollutionUI : MonoBehaviour
         }
     }
 
-    // Fades the rise sound smoothly: down while a narration plays, out when it stops.
+    // Fades the rise sound smoothly down while a narration plays, out when it stops.
     private void UpdateRiseSoundVolume()
     {
         if (riseSource == null || !riseSource.isPlaying)
@@ -381,7 +380,6 @@ public class PollutionUI : MonoBehaviour
         if (!lightUpWhileMoving)
             return;
 
-        // Did the needle move at all since the last frame?
         if (lastShownPollution < 0f)
             lastShownPollution = displayedPollution;
 

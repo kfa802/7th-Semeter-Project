@@ -57,7 +57,7 @@ public class TelemetrySampler : MonoBehaviour
         //     t.LogMeter("Water", water.ToString());
         // }
 
-        // Bamboo: count and total are logged separately
+        // Bamboo count and total are logged separately
         int bambooCount = 0;
         int bambooTotal = 0;
         BambooManager bm = BambooManager.Instance;

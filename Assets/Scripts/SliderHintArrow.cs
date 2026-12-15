@@ -5,8 +5,7 @@ using UnityEngine.UI;
 /// <summary>
 /// A blinking, glowing arrow that hints the player can drag a slider.
 ///
-/// Put this on the arrow Image (a child of the Canvas, placed next to the
-/// temperature slider). Use one arrow pointing up and one pointing down,
+/// Put this on the arrow Image. Use one arrow pointing up and one pointing down,
 /// or a single up/down arrow.
 /// </summary>
 [RequireComponent(typeof(Image))]
@@ -84,8 +83,7 @@ public class SliderHintArrow : MonoBehaviour
     private bool used;
     private bool dragging;
 
-    // A prompt asked the player to adjust the temperature, and they
-    // haven't touched the slider since.
+    // A prompt asked the player to adjust the temperature, and they haven't touched the slider since.
     private bool waitingForTouch;
     private bool promptWasActive;
 
@@ -177,11 +175,11 @@ public class SliderHintArrow : MonoBehaviour
 
     private void Update()
     {
-        // Fade in/out.
+        // Fade in/out
         float target = ShouldShow() ? 1f : 0f;
         visibility = Mathf.MoveTowards(visibility, target, Time.unscaledDeltaTime / fadeTime);
 
-        // Blink: smooth wave between 0 and 1.
+        // Blink: smooth wave between 0 and 1
         float wave = (Mathf.Sin(Time.unscaledTime * blinkSpeed * Mathf.PI * 2f) + 1f) * 0.5f;
         float alpha = Mathf.Lerp(minAlpha, maxAlpha, wave) * visibility;
 
@@ -196,7 +194,7 @@ public class SliderHintArrow : MonoBehaviour
             glow.color = g;
         }
 
-        // Gentle movement in time with the blink.
+        // Gentle movement in time with the blink
         if (bobDistance != 0f)
         {
             Vector2 direction = bobDirection.normalized * (reverseDirection ? -1f : 1f);
@@ -276,7 +274,7 @@ public class SliderHintArrow : MonoBehaviour
 
     private void MarkUsed()
     {
-        // Ignore changes the game makes itself (e.g. while travelling).
+        // Ignore changes the game makes itself
         if (!slider.interactable)
             return;
 

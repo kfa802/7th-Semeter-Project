@@ -8,7 +8,7 @@ public enum DeathCause { Hunger, Heat, Cold, Disturbance, HungerAndHeat, LowHeal
 public class PandaSystem : MonoBehaviour
 {
     // =========================================================
-    // EVENTS (used by ResourceFeedback)
+    // EVENTS 
     // =========================================================
 
     /// <summary>Normal feeding. Passes the health gained.</summary>
@@ -275,10 +275,10 @@ public class PandaSystem : MonoBehaviour
     private bool IsTravelling =>
         pandaPathMover != null && pandaPathMover.IsTravelling;
 
-    /// <summary>All health ever lost to hunger (only goes up).</summary>
+    /// <summary>All health ever lost to hunger.</summary>
     public float TotalHungerDamage { get; private set; }
 
-    /// <summary>All health ever lost to extreme heat (only goes up).</summary>
+    /// <summary>All health ever lost to extreme heat.</summary>
     public float TotalHeatDamage { get; private set; }
 
     public bool IsDead { get; private set; }

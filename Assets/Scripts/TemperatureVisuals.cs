@@ -239,7 +239,6 @@ public class TemperatureVisuals : MonoBehaviour
         }
 
         // Stop emitting without clearing existing particles.
-        // They will finish their lifetimes naturally.
         if (snowAmount <= 0f && snow.isPlaying)
         {
             snow.Stop(
@@ -269,7 +268,7 @@ public class TemperatureVisuals : MonoBehaviour
 
     private void Apply()
     {
-        // Fog.
+        // Fog
         RenderSettings.fogColor =
             Blend(normalFogColor, coldFogColor, hotFogColor);
 
@@ -287,11 +286,11 @@ public class TemperatureVisuals : MonoBehaviour
                 Blend(normalFogDensity, coldFogDensity, hotFogDensity);
         }
 
-        // Ambient light.
+        // Ambient light
         RenderSettings.ambientLight =
             Blend(normalAmbientColor, coldAmbientColor, hotAmbientColor);
 
-        // Sun.
+        // Sun
         if (sunLight != null)
         {
             sunLight.color =
@@ -304,7 +303,7 @@ public class TemperatureVisuals : MonoBehaviour
             );
         }
 
-        // Skybox.
+        // Skybox
         if (skyInstance != null && skyProperty != null)
         {
             skyInstance.SetColor(
@@ -313,7 +312,7 @@ public class TemperatureVisuals : MonoBehaviour
             );
         }
 
-        // Post-processing volumes.
+        // Post-processing volumes
         if (coldVolume != null)
             coldVolume.weight = coldAmount;
 

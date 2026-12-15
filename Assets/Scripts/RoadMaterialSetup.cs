@@ -1,21 +1,3 @@
-// RoadMaterialSetup.cs
-// Sets up materials for the baked road from bake_road_for_unity.py - automatically.
-// Works with HDRP, URP and the Built-in render pipeline.
-//
-// What it does, for every "<name>_Baked" object under the selected road:
-//   - finds <name>_Color / _Normal / _MetalSmooth textures anywhere in Assets
-//     (including the "Road.fbm" folder Unity makes for embedded textures)
-//   - fixes their import settings (8192 max size, normal map, sRGB off)
-//   - for HDRP, makes a <name>_Mask texture (HDRP's smoothness format)
-//   - creates <name>_Mat and assigns it
-// It also hides the original (non-baked) road pieces if they were exported too.
-//
-// Usage:
-//   1. Put this file in your Assets folder.
-//   2. Select the road in the Hierarchy (the top object).
-//   3. Menu: Tools -> Road -> Set Up Baked Road Materials.
-// Ctrl+Z undoes the material assignment and hiding.
-
 #if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
@@ -48,7 +30,6 @@ public static class RoadMaterialSetup
             string n = r.gameObject.name;
             if (!n.EndsWith(BakedSuffix))
             {
-                // original road piece exported by accident - hide it
                 if (r.gameObject.activeSelf)
                 {
                     Undo.RecordObject(r.gameObject, "Hide original road piece");
