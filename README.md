@@ -7,7 +7,6 @@ An interactive, dilemma-based Unity game about the giant panda, developed as a 7
 - **AV-production:** _link coming soon_
 - **Itch.io game:** https://shorturl.at/LbSWQ 
 - **GitHub Pages (portfolio):** https://shorturl.at/Q7xGV
-- **GitHub:** https://github.com/kfa802/7th-Semeter-Project
 
 ## About the game
 
