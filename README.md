@@ -1,4 +1,4 @@
-# The Panda Project
+# Intelligibility and Closure in Adaptive Games: A Dilemma-Based Narrative About Threatened Species at Copenhagen Zoo
 
 An interactive, dilemma-based Unity game about the giant panda, developed as a 7th semester project in collaboration with Copenhagen Zoo. The player looks after a panda and experiences the consequences of threats such as habitat loss and fragmentation.
 
