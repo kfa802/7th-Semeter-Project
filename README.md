@@ -11,7 +11,7 @@ An interactive, dilemma-based Unity game about the giant panda, developed as a 7
 ## About the game
 
 - **Look after the panda:** adjust the temperature and keep an eye on the panda's health and food.
-- **Make decisions:** choose what happens in a series of dilemmas, such as whether the panda should stay on the mountain or move to the valley.
+- **Make decisions:** choose what happens in a series of dilemmas, such as whether the panda should stay on the mountain.
 - **Adaptive story:** the first dilemma changes with the temperature you have set, and narrated warnings react to how you play.
 - **Three endings:** the story branches and recombines, and every path leads to one of three endings.
 - **Quiz:** the game ends with a short quiz about the story.
