@@ -91,8 +91,7 @@ public class QuizQuestionBlock : MonoBehaviour
         onChanged?.Invoke();
     }
 
-    /// <summary>One entry per chosen option: the letter (or number) and
-    /// whether that option is a correct one ("1", "0" or "").</summary>
+   
     public List<(string answer, string optionCorrect)> GetSelectedOptions()
     {
         bool anyCorrect = false;
@@ -120,7 +119,7 @@ public class QuizQuestionBlock : MonoBehaviour
         return result;
     }
 
-    /// <summary>"1" correct, "0" wrong, "" for opinion questions.</summary>
+    /// "1" correct, "0" wrong, "" for opinion questions
     public string GetCorrect()
     {
         bool hasCorrect = false;

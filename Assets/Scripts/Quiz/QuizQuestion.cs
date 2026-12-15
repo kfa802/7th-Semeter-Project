@@ -4,11 +4,11 @@ using UnityEngine;
 public enum QuizCondition
 {
     Everyone,
-    DilemmaChoice,       // dilemma resolved with a specific choice
-    DilemmaReached,      // dilemma was resolved (any choice)
-    AnyDilemmaReached,       // at least one of the dilemmas below was resolved
-    EndingReached,       // the player got a specific ending
-    GameEventTriggered   // a specific GameEvent has been executed
+    DilemmaChoice,      
+    DilemmaReached,      
+    AnyDilemmaReached,      
+    EndingReached,      
+    GameEventTriggered  
 }
 
 [System.Serializable]

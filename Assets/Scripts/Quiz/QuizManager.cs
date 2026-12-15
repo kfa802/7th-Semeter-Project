@@ -52,7 +52,7 @@ public class QuizManager : MonoBehaviour
         endButton.onClick.AddListener(OnEnd);
     }
 
-    /// <summary>Call this when the ending narration is finished.</summary>
+   
     [ContextMenu("Show quiz (test)")]
     public void ShowQuiz()
     {
@@ -102,8 +102,7 @@ public class QuizManager : MonoBehaviour
         TelemetryManager.Instance?.QuizPageShown();
     }
 
-    /// <summary>Skips the quiz: saves the data, ends the session and
-    /// returns to the start screen. Used for the usability test.</summary>
+   
     public void SkipQuizAndReturn()
     {
         if (submitted) return;
@@ -221,8 +220,7 @@ public class QuizManager : MonoBehaviour
         // Saves the files and queues the final upload.
         TelemetryManager.Instance?.EndSession("quiz submitted");
 
-        // The game stays frozen and silent while the data uploads
-        // (before, it started running again behind the quiz).
+    
         Time.timeScale = 0f;
         StopAllGameSounds();
 
@@ -243,7 +241,7 @@ public class QuizManager : MonoBehaviour
     {
         float waited = 0f;
 
-        // Wait up to 20 s for the data to reach the sheet.
+       
         while (TelemetryManager.Instance != null &&
                TelemetryManager.Instance.UploadsPending &&
                waited < 20f)
@@ -254,7 +252,7 @@ public class QuizManager : MonoBehaviour
 
         StopAllGameSounds();
 
-        // Back to normal speed only now, as the menu opens.
+       
         AudioListener.pause = false;
         Time.timeScale = 1f;
         SceneManager.LoadScene(startSceneName, LoadSceneMode.Single);
